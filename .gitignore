@@ -1,0 +1,7 @@
+build/
+*.o
+seq_baseline
+selftest_seq
+test_layer1
+data/
+*:Zone.Identifier
