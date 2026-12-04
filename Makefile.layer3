@@ -1,0 +1,22 @@
+# Makefile.layer3 -- Member 3.  Include THIS from your main Makefile (it already includes Makefile.layer2).
+# bench_suite now links Member 1's REAL sources: graph_io, seq_baseline, layer1_omp.
+-include Makefile.layer2
+M1FLAGS = -std=c++17 -O3 -Iinclude -Wall -Wextra
+M1OBJ   = obj/m1_graph_io.o obj/m1_seq_baseline.o obj/m1_layer1_omp.o
+
+obj/m1_graph_io.o: src/graph_io.cpp include/graph_api.h
+	@mkdir -p obj && $(CXX) $(M1FLAGS) -c $< -o $@
+# the sequential baseline must stay scalar: no OpenMP, no auto-vectorisation (as in Member 1's Makefile)
+obj/m1_seq_baseline.o: src/seq_baseline.cpp include/graph_api.h
+	@mkdir -p obj && $(CXX) $(M1FLAGS) -fno-tree-vectorize -fno-tree-slp-vectorize -c $< -o $@
+obj/m1_layer1_omp.o: src/layer1_omp.cpp include/layer1_omp.h include/graph_api.h
+	@mkdir -p obj && $(CXX) $(M1FLAGS) -fopenmp -c $< -o $@
+
+bench_suite: tests/bench_suite.cpp obj/vector_sparse.o obj/layer2_simd.o $(M1OBJ) include/adaptive_selector.h
+	$(CXX) $(L2FLAGS) tests/bench_suite.cpp obj/vector_sparse.o obj/layer2_simd.o $(M1OBJ) -o $@
+membw: src/membw.cpp
+	$(CXX) -std=c++17 -O3 -fopenmp $< -o $@
+l3test: bench_suite membw
+	bash scripts/hw_report.sh ./membw
+	mkdir -p results && OMP_PLACES=cores OMP_PROC_BIND=close ./bench_suite --graphs rmat:16:16,grid:300:300 --threads 1,2,4,8 --trials 3 --out results/bench.csv
+	python3 scripts/plot_results.py results/bench.csv

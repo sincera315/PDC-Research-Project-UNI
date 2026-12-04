@@ -1,0 +1,14 @@
+# Makefile.layer2 -- include from your main Makefile:  include Makefile.layer2
+# i5-1235U (Alder Lake): AVX2 + FMA, NO AVX-512. -mavx2/-mfma ONLY on Layer 2 objects.
+L2ARCH  ?= -mavx2 -mfma -mbmi2            # optional: add -mtune=alderlake (g++ >= 11)
+L2FLAGS  = -std=c++17 -O3 $(L2ARCH) -fopenmp -Iinclude -Wall -Wextra
+
+obj/vector_sparse.o: src/vector_sparse.cpp include/vector_sparse.h
+	@mkdir -p obj && $(CXX) $(L2FLAGS) -c $< -o $@
+obj/layer2_simd.o: src/layer2_simd.cpp include/layer2_simd.h include/pr_semantics.h include/vector_sparse.h
+	@mkdir -p obj && $(CXX) $(L2FLAGS) -c $< -o $@
+test_layer2: tests/test_layer2.cpp obj/vector_sparse.o obj/layer2_simd.o
+	$(CXX) $(L2FLAGS) $^ -o $@
+l2test: test_layer2
+	./test_layer2 --graph rmat:14:16 --threads 1,2,4 --trials 2 --all-par
+	./test_layer2 --graph grid:200:200 --threads 1,2,4 --trials 2

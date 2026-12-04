@@ -1,13 +1,13 @@
-# Layer 0: sequential CSR baseline + Correctness Gate.  g++ -std=c++17 -O3, no OpenMP here.
+# Layer 0: sequential CSR baseline + Correctness Gate.  g++ -std=c++17 -O3, no OpenMP, no AVX2.
 CXX      ?= g++
-CXXFLAGS := -std=c++17 -O3 -march=native -Wall -Wextra -Iinclude
+CXXFLAGS := -std=c++17 -O3 -Wall -Wextra -Iinclude
 # GCC flags; for clang use: -fno-vectorize -fno-slp-vectorize
 SCALAR   := -fno-tree-vectorize -fno-tree-slp-vectorize
 BUILD    := build
 
 COMMON_OBJS := $(BUILD)/graph_io.o $(BUILD)/seq_baseline.o $(BUILD)/correctness_gate.o
 
-all: seq_baseline selftest_seq test_layer1
+all: seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate
 
 $(BUILD)/seq_baseline.o: src/seq_baseline.cpp include/graph_api.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) $(SCALAR) -c $< -o $@
@@ -32,12 +32,18 @@ $(BUILD)/test_layer1.o: tests/test_layer1.cpp include/layer1_omp.h include/graph
 test_layer1: $(COMMON_OBJS) $(BUILD)/layer1_omp.o $(BUILD)/test_layer1.o
 	$(CXX) $(OMPFLAGS) $^ -o $@
 
-test: selftest_seq test_layer1
+include Makefile.layer2
+
+test: selftest_seq test_layer1 test_layer2 test_layer2_gate
 	./selftest_seq
 	./test_layer1 --graph grid:100:100 --trials 1
 	./test_layer1 --graph rmat:13:8 --trials 1
+	./test_layer2 --graph grid:100:100 --threads 1,2,4,8,12 --trials 1
+	./test_layer2_gate --graph grid:100:100 --trials 1
+	./test_layer2_gate --graph rmat:13:8 --trials 1
+
 $(BUILD):
 	mkdir -p $(BUILD)
 clean:
-	rm -rf $(BUILD) seq_baseline selftest_seq test_layer1
+	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate
 .PHONY: all test clean
