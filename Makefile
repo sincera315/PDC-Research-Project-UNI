@@ -7,7 +7,7 @@ BUILD    := build
 
 COMMON_OBJS := $(BUILD)/graph_io.o $(BUILD)/seq_baseline.o $(BUILD)/correctness_gate.o
 
-all: seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate
+all: seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate test_router
 
 $(BUILD)/seq_baseline.o: src/seq_baseline.cpp include/graph_api.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) $(SCALAR) -c $< -o $@
@@ -32,10 +32,15 @@ $(BUILD)/test_layer1.o: tests/test_layer1.cpp include/layer1_omp.h include/graph
 test_layer1: $(COMMON_OBJS) $(BUILD)/layer1_omp.o $(BUILD)/test_layer1.o
 	$(CXX) $(OMPFLAGS) $^ -o $@
 
+test_router: tests/test_router.cpp include/adaptive_selector.h
+	$(CXX) $(CXXFLAGS) $< -o $@
+
 include Makefile.layer3
 
-test: selftest_seq test_layer1 test_layer2 test_layer2_gate
+test: selftest_seq test_layer1 test_layer2 test_layer2_gate test_router
 	./selftest_seq
+	./test_router
+	python3 tests/test_router_v3.py
 	./test_layer1 --graph grid:100:100 --trials 1
 	./test_layer1 --graph rmat:13:8 --trials 1
 	./test_layer2 --graph grid:100:100 --threads 1,2,4,8,12 --trials 1
@@ -45,5 +50,5 @@ test: selftest_seq test_layer1 test_layer2 test_layer2_gate
 $(BUILD):
 	mkdir -p $(BUILD)
 clean:
-	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate bench_suite membw
+	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate test_router bench_suite membw
 .PHONY: all test clean l2test l3test

@@ -30,6 +30,8 @@ OMP_PLACES=cores OMP_PROC_BIND=close ./bench_suite \
 
 `--graphs` accepts comma-separated synthetic graph specs (`rmat:SCALE:EDGE_FACTOR`, `grid:ROWS:COLS`, `uniform:N:AVG_DEG`) or input paths. The benchmark reports `BENCH OK (0 gate failures)` on success and exits nonzero if any candidate fails the correctness gate. `--skip-dense-pull-bfs` optionally excludes pure DensePull BFS configurations; this is useful for very high-diameter graphs, where those configurations repeatedly scan the entire graph. It does not filter PageRankDelta configurations. `--usa-road-focused` selects edge-aware configurations only, uses AVX2 for Layer 2, omits pure DensePull BFS, and keeps all three directions for PageRankDelta. `make l3test` is a smaller hardware/benchmark run; it writes `results/bench.csv` and regenerates figures there, so avoid it if you need to preserve that intermediate file.
 
+The benchmark also emits `L3-v3`. Its uniform-low-degree rule splits near-regular graphs (`skew < 2`, Layer 1 static) from more irregular low-degree graphs (`skew >= 2`, Layer 2 edge-aware SIMD, except BFS at `p=1`, which uses Layer 1 edge-aware). The threshold is based on the observed grid and USAroad results; treat v3 regret on those same graphs as in-sample, not as independent validation.
+
 ## Datasets
 
 Datasets are intentionally excluded from Git (the repository-root `/data/` directory is ignored). LiveJournal is available from the [Stanford SNAP dataset page](https://snap.stanford.edu/data/soc-LiveJournal1.html). Download and unpack it as follows:
@@ -66,21 +68,30 @@ The main v2 runs cover `p=1,2,4,8`; `p=12` was omitted because its measurements 
 
 ## Results
 
-Final v2 CSVs are:
+The v2 CSVs preserve the original measurements and router comparison:
 
 - `results/final_main_v2.csv` — main synthetic-graph runs.
 - `results/final_lj_v2.csv` — LiveJournal runs (currently thread count 8 only).
 - `results/final_usa_v2.csv` — focused USAroad runs: 40 measured configurations and 16 router rows, all correctness gates passed.
 - `results/all_v2.csv` — combined main and LiveJournal v2 data; USAroad is reported separately.
 
-The corresponding final figure sets are `results/figs_main_v2/`, `results/figs_lj_v2/`, `results/figs_usa_v2/`, and `results/figs_all_v2/`. Other CSVs and figure directories in `results/` are intermediate or exploratory outputs; use the v2 files above for the report. `results/hw_report.md` records hardware and memory-bandwidth details.
+Router v3 regret is recalculated from those existing correctness-gated candidate timings; the candidate timings themselves are not rerun. The v3 CSVs retain the measured/spec router rows and add one `L3-v3` row per graph, algorithm, and thread-count case:
+
+- `results/final_main_v3.csv` — main synthetic graphs.
+- `results/final_lj_v3.csv` — LiveJournal.
+- `results/final_usa_v3.csv` — focused USAroad.
+- `results/all_v3.csv` — combined v3 data across main, LiveJournal, and USAroad.
+
+Regenerate those CSVs with `python3 scripts/update_router_v3.py`. The corresponding plots are in `results/figs_main_v3/`, `results/figs_lj_v3/`, `results/figs_usa_v3/`, and `results/figs_all_v3/`. Use v3 data for the current router comparison; v2 remains the timing baseline. Other CSVs and figure directories are intermediate or exploratory outputs. `results/hw_report.md` records hardware and memory-bandwidth details.
+
+The standalone interpretation and figure-to-CSV mapping are in [`results/results_report.md`](results/results_report.md).
 
 ## Project checklist and next steps
 
 ### 1. Confirm requirements and benchmark plan
 
 - [ ] Compare the final benchmark setup with the main implementation/specification document. That document is not present in this repository; confirm against the copy supplied for the project.
-- [x] Identify the final result sources and figure folders; they are listed above.
+- [x] Identify the final result sources and figure folders; v2 timing baselines and v3 router comparisons are listed above.
 - [x] Record hardware and memory-bandwidth details in `results/hw_report.md`.
 
 ### 2. Close or document dataset gaps
@@ -93,16 +104,17 @@ The corresponding final figure sets are `results/figs_main_v2/`, `results/figs_l
 
 ### 3. Make final results unambiguous
 
-- [x] List the final v2 CSVs, including the separate USAroad CSV.
-- [x] List the corresponding v2 figure folders and identify older outputs as intermediate/exploratory.
-- [ ] In the standalone results report, map each table and figure to its source CSV and avoid mixing in intermediate results.
+- [x] List the v2 timing baselines and v3 router-comparison CSVs, including USAroad.
+- [x] List the corresponding v2/v3 figure folders and identify older outputs as intermediate/exploratory.
+- [x] Fix the uniform-low-degree rule by separating near-regular graphs from irregular low-degree graphs; recompute v3 regret for all recorded graphs.
+- [x] Write the standalone results report, map each table and figure to its source CSV, and state the coverage and WSL2 limitations.
 
 ### 4. Document repository use
 
 - [x] Document build, test, and benchmark commands.
 - [x] Describe the relevant build files, headers, sources, tests, and scripts.
 - [x] Explain final output locations and how to obtain LiveJournal and USAroad datasets.
-- [x] Document the root Makefile's Layer 3 targets and the focused USAroad benchmark option.
+- [x] Document the root Makefile's Layer 3 targets, focused USAroad option, and Router v3 rule/regret method.
 
 ### 5. Tidy up safely
 
@@ -112,13 +124,13 @@ The corresponding final figure sets are `results/figs_main_v2/`, `results/figs_l
 ### 6. Verify from a clean clone
 
 - [x] Build and run generated-graph tests in a fresh clone without relying on ignored local datasets.
-- [x] Run a focused benchmark smoke test and confirm `BENCH OK (0 gate failures)`.
+- [x] Run a focused benchmark smoke test with Router v3 and confirm `BENCH OK (0 gate failures)`.
 - [x] Run the USAroad benchmark against the local dataset; all 56 CSV rows have passing correctness gates.
 - [ ] For final submission, confirm the report, cited dataset sources, CSVs, and figures are all included in the package.
 
 ### Recommended next action
 
-Write the standalone results report using `results/final_main_v2.csv`, `results/final_lj_v2.csv`, `results/final_usa_v2.csv`, and the corresponding v2 figures. Explicitly state the dataset/thread-count limitations above. Then compare the report against the main implementation/specification document and confirm the final submission package.
+Prepare one-page defence notes for each team member, then compare the README/report against the main implementation/specification document and assemble the final submission package. The spec document and team member count/names are not in this checkout, so confirm those before finalizing.
 
 ## Project files
 
@@ -161,6 +173,9 @@ Write the standalone results report using `results/final_main_v2.csv`, `results/
 | `tests/test_layer1.cpp` | Layer 1 correctness and timing tests. |
 | `tests/test_layer2.cpp` | Standalone Layer 2 smoke tests. |
 | `tests/test_layer2_gate.cpp` | Layer 2 correctness-gated tests. |
+| `tests/test_router.cpp` | Router v3 topology-rule tests. |
+| `tests/test_router_v3.py` | Router v3 CSV regret calculation tests. |
 | `scripts/hw_report.sh` | Writes the hardware and memory-bandwidth report. |
 | `scripts/plot_results.py` | Plots scaling, ablation, router regret, and weak-scaling results. |
 | `scripts/plot_selfrel.py` | Plots self-relative scaling results. |
+| `scripts/update_router_v3.py` | Regenerates v3 router rows from existing measured candidate timings. |

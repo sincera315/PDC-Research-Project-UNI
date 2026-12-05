@@ -5,10 +5,13 @@ obj/
 *.tar.gz
 *:Zone.Identifier
 /data/
+__pycache__/
+*.py[cod]
 seq_baseline
 selftest_seq
 test_layer1
 test_layer2
 test_layer2_gate
+test_router
 bench_suite
 membw

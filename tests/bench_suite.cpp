@@ -118,6 +118,7 @@ int main(int argc, char** argv) {
         else if (a == "--static-below") SP.static_below = atol(nx().c_str());
         else if (a == "--low-avg-deg") SP.low_avg_deg = atof(nx().c_str());
         else if (a == "--uniform-skew") SP.uniform_skew = atof(nx().c_str());
+        else if (a == "--uniform-l2-skew") SP.uniform_l2_skew = atof(nx().c_str());
         else if (a == "--skewed-skew") SP.skewed_skew = atof(nx().c_str());
         else if (a == "--avx2-max-threads") SP.avx2_max_threads = atoi(nx().c_str());
     }
@@ -176,7 +177,7 @@ int main(int argc, char** argv) {
                 size_t best = std::min_element(tm.begin(), tm.end()) - tm.begin(); double oracle = tm[best];
                 printf("[%s p=%-2d] oracle: %-70s %9.2f ms (%.2fx)\n", an, p, cands[best].name.c_str(), oracle, seq / oracle);
                 struct R { const char* nm; l3::Route r; };
-                for (auto& rr : {R{"L3-measured", l3::route_measured(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}, R{"L3-spec", l3::route_spec(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}}) {
+                for (auto& rr : {R{"L3-measured", l3::route_measured(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}, R{"L3-spec", l3::route_spec(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}, R{"L3-v3", l3::route_v3(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}}) {
                     bool fb; int ci = find_cand(cands, tm, rr.r, fb);
                     if (ci < 0 || tm[ci] == INF) { printf("          %-12s -> no usable candidate\n", rr.nm); continue; }
                     double regret = tm[ci] / oracle; regrets[rr.nm].push_back(regret);

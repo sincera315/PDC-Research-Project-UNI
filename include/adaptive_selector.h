@@ -48,6 +48,7 @@ inline TopologyMetrics compute_metrics(uint64_t n, const uint64_t* off) {
 struct SelectorParams {
     double low_avg_deg   = 6.0;    // below this average degree a graph can be "uniform low-degree"
     double uniform_skew  = 16.0;   // ... if max/avg degree is also below this (grid: 1.0, USAroad ~4)
+    double uniform_l2_skew = 2.0;  // split near-regular graphs from irregular low-degree road graphs
     double skewed_skew   = 64.0;   // at/above this max/avg degree the graph is "skewed" (LJ ~1400, R-MAT ~1000)
     int    avx2_max_threads = 8;   // above this, use '#pragma omp simd' instead of explicit AVX2 gathers
                                    // (LiveJournal t12: avx2 PRDelta got slower; E-cores gather poorly - 1 trial)
@@ -106,6 +107,39 @@ inline Route route_spec(const TopologyMetrics& t, Algo, int threads, const Selec
         r.layer = Layer::Layer1; r.dir = l2::Dir::Hybrid; r.par = l2::Par::EdgeAwareDynamicVertex;
         r.reason = "spec: skewed/other -> edge-aware OpenMP hybrid push-pull";
     }
+    return r;
+}
+
+// v3 separates near-regular grids from irregular low-degree road graphs, which
+// share the old topology label but favor different layers in the measured data.
+inline Route route_v3(const TopologyMetrics& t, Algo algo, int threads, const SelectorParams& p = {}) {
+    Route r = route_measured(t, algo, threads, p);
+    if (r.topo != Topology::UniformLowDegree) {
+        r.reason = "v3: retain the measured rule outside uniform-low-degree graphs; " + r.reason;
+        return r;
+    }
+
+    if (t.skew < p.uniform_l2_skew) {
+        r.layer = Layer::Layer1;
+        r.dir = l2::Dir::Hybrid;
+        r.par = l2::Par::StaticVertex;
+        r.reason = "v3: near-regular low-degree graph -> Layer 1 static chunks";
+        return r;
+    }
+
+    if (algo == Algo::BFS && threads == 1) {
+        r.layer = Layer::Layer1;
+        r.dir = l2::Dir::Hybrid;
+        r.par = l2::Par::EdgeAwareDynamicVertex;
+        r.reason = "v3: irregular low-degree BFS at p=1 -> Layer 1 edge-aware";
+        return r;
+    }
+
+    r.layer = Layer::Layer2;
+    r.dir = l2::Dir::Hybrid;
+    r.par = l2::Par::EdgeAwareDynamicVertex;
+    r.simd = threads <= p.avx2_max_threads ? l2::Simd::Avx2 : l2::Simd::OmpSimd;
+    r.reason = "v3: irregular low-degree graph -> Layer 2 SIMD with edge-aware chunks";
     return r;
 }
 }  // namespace l3
