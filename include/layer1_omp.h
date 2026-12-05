@@ -13,7 +13,8 @@ std::vector<std::size_t> partition_by_edges(const eid_t* offsets, std::size_t n,
 
 // Honors cfg.direction (SparsePush | DensePull | DensePull-SparsePush), cfg.parallelization
 // (static-vertex-parallel | dynamic-vertex-parallel | edge-aware-dynamic-vertex-parallel),
-// cfg.num_threads, cfg.grain_size, cfg.target_edges_per_chunk, cfg.hybrid_threshold.
+// cfg.num_threads, cfg.grain_size, cfg.target_edges_per_chunk, cfg.serial_cutoff_edges,
+// cfg.hybrid_threshold.
 BFSResult bfs_omp(const CSRGraph& g, vid_t src, const ScheduleConfig& cfg);
 PRDeltaResult pagerank_delta_omp(const CSRGraph& g, const PRDeltaParams& p, const ScheduleConfig& cfg);
 

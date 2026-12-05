@@ -2,7 +2,7 @@
 # bench_suite now links Member 1's REAL sources: graph_io, seq_baseline, layer1_omp.
 -include Makefile.layer2
 M1FLAGS = -std=c++17 -O3 -Iinclude -Wall -Wextra
-M1OBJ   = obj/m1_graph_io.o obj/m1_seq_baseline.o obj/m1_layer1_omp.o
+M1OBJ   = obj/m1_graph_io.o obj/m1_seq_baseline.o obj/m1_layer1_omp.o obj/m1_reorder.o
 
 obj/m1_graph_io.o: src/graph_io.cpp include/graph_api.h
 	@mkdir -p obj && $(CXX) $(M1FLAGS) -c $< -o $@
@@ -11,8 +11,10 @@ obj/m1_seq_baseline.o: src/seq_baseline.cpp include/graph_api.h
 	@mkdir -p obj && $(CXX) $(M1FLAGS) -fno-tree-vectorize -fno-tree-slp-vectorize -c $< -o $@
 obj/m1_layer1_omp.o: src/layer1_omp.cpp include/layer1_omp.h include/graph_api.h
 	@mkdir -p obj && $(CXX) $(M1FLAGS) -fopenmp -c $< -o $@
+obj/m1_reorder.o: src/reorder.cpp include/reorder.h include/graph_api.h
+	@mkdir -p obj && $(CXX) $(M1FLAGS) -c $< -o $@
 
-bench_suite: tests/bench_suite.cpp obj/vector_sparse.o obj/layer2_simd.o $(M1OBJ) include/adaptive_selector.h
+bench_suite: tests/bench_suite.cpp obj/vector_sparse.o obj/layer2_simd.o $(M1OBJ) include/adaptive_selector.h include/reorder.h include/graph_api.h
 	$(CXX) $(L2FLAGS) tests/bench_suite.cpp obj/vector_sparse.o obj/layer2_simd.o $(M1OBJ) -o $@
 membw: src/membw.cpp
 	$(CXX) -std=c++17 -O3 -fopenmp $< -o $@

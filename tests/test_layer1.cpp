@@ -11,6 +11,45 @@
 
 using namespace pdc;
 
+static CSRGraph make_path_graph(vid_t n) {
+  EdgeList edges;
+  edges.reserve(std::size_t(n - 1) * 2);
+  for (vid_t v = 0; v + 1 < n; ++v) {
+    edges.emplace_back(v, v + 1);
+    edges.emplace_back(v + 1, v);
+  }
+  return build_csr(n, std::move(edges));
+}
+
+static bool test_bfs_serial_cutoff() {
+  const CSRGraph path = make_path_graph(10000);
+  const CSRGraph grid = make_synthetic("grid:64:64");
+  const int thread_counts[] = {1, 2, 4, 8};
+  const eid_t cutoffs[] = {0, 2048};
+
+  for (const auto& test_graph : {std::pair<const char*, const CSRGraph*>{"path", &path},
+                                 {"grid", &grid}}) {
+    const BFSResult reference = bfs_sequential_csr(*test_graph.second, 0);
+    for (int threads : thread_counts) {
+      for (eid_t cutoff : cutoffs) {
+        ScheduleConfig cfg;
+        cfg.direction = Direction::SparsePush;
+        cfg.parallelization = Parallelization::EdgeAwareDynamicVertexParallel;
+        cfg.num_threads = threads;
+        cfg.serial_cutoff_edges = cutoff;
+        const BFSResult actual = bfs_omp(*test_graph.second, 0, cfg);
+        if (actual.level != reference.level) {
+          std::fprintf(stderr, "BFS cutoff mismatch: %s p=%d cutoff=%llu\n", test_graph.first, threads,
+                       static_cast<unsigned long long>(cutoff));
+          return false;
+        }
+      }
+    }
+  }
+  std::printf("BFS serial cutoff: PASS\n");
+  return true;
+}
+
 static std::vector<int> default_thread_sweep() {
   const int max_threads = std::max(1, omp_get_num_procs());
   std::vector<int> threads;
@@ -34,6 +73,7 @@ int main(int argc, char** argv) {
       for (std::string t; std::getline(ss, t, ',');) threads.push_back(std::atoi(t.c_str()));
     }
   }
+  if (!test_bfs_serial_cutoff()) return 1;
   const CSRGraph g = is_synthetic_spec(graph_arg) ? make_synthetic(graph_arg) : load_graph(graph_arg);
   std::printf("graph %s: %s\nhardware threads: %d\n", graph_arg.c_str(), graph_summary(g).c_str(),
               omp_get_num_procs());

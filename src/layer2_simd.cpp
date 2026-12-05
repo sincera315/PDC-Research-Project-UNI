@@ -238,7 +238,8 @@ BFSResult bfs(const Graph& g, vid src, const Config& c) {
     r.level[src] = 0; r.parent[src] = src;
     std::vector<vid> F{src}; bool have_list = true;
     eoff fdeg = g.out_deg[src]; int32_t cur = 0;
-    std::vector<LocalList> loc(T);
+    std::vector<LocalList> loc;
+    std::vector<vid> next;
     for (;;) {
         size_t nf = 0;
         if (decide_pull(c, fdeg, g.m)) {
@@ -247,19 +248,54 @@ BFSResult bfs(const Graph& g, vid src, const Config& c) {
                 : bfs_pull_level<Simd::OmpSimd>(g, r.level.data(), r.parent.data(), cur, c);
             nf = s.nf; fdeg = s.fdeg; have_list = false;
         } else {
+            const bool serial_push = fdeg < c.serial_cutoff_edges;
             if (!have_list) {
-                const int32_t* lv = r.level.data();
-                build_list(n, T, [&](size_t i) { return lv[i] == cur; }, F);
+                if (serial_push) {
+                    F.clear();
+                    for (size_t i = 0; i < n; ++i)
+                        if (r.level[i] == cur) F.push_back((vid)i);
+                } else {
+                    const int32_t* lv = r.level.data();
+                    build_list(n, T, [&](size_t i) { return lv[i] == cur; }, F);
+                }
             }
-            if (c.simd == Simd::Avx2) bfs_push_level<Simd::Avx2>(g, F, r.level.data(), r.parent.data(), cur, c, loc);
-            else                      bfs_push_level<Simd::OmpSimd>(g, F, r.level.data(), r.parent.data(), cur, c, loc);
-            F.clear();
-            for (auto& l : loc) { F.insert(F.end(), l.v.begin(), l.v.end()); l.v.clear(); }
-            nf = F.size(); have_list = true;
-            eoff fd = 0;
-            #pragma omp parallel for reduction(+ : fd) num_threads(T)
-            for (long i = 0; i < (long)F.size(); ++i) fd += g.out_deg[F[i]];
-            fdeg = fd;
+            if (serial_push) {
+                next.clear();
+                eoff next_fdeg = 0;
+                const Layout& L = g.vss;
+                const uint64_t* e = L.elems.data();
+                for (const vid u : F) {
+                    for (size_t k = L.vec_off[u]; k < L.vec_off[u + 1]; ++k) {
+                        const uint64_t* x = e + 4 * k;
+                        for (int lane = 0; lane < 4; ++lane) {
+                            if (!is_valid(x[lane])) continue;
+                            const vid v = nbr_of(x[lane]);
+                            if (r.level[v] != -1) continue;
+                            r.level[v] = cur + 1;
+                            r.parent[v] = u;
+                            next.push_back(v);
+                            next_fdeg += g.out_deg[v];
+                        }
+                    }
+                }
+                F.swap(next);
+                nf = F.size();
+                fdeg = next_fdeg;
+                have_list = true;
+            } else {
+                if (loc.empty()) loc.resize(T);
+                if (c.simd == Simd::Avx2)
+                    bfs_push_level<Simd::Avx2>(g, F, r.level.data(), r.parent.data(), cur, c, loc);
+                else
+                    bfs_push_level<Simd::OmpSimd>(g, F, r.level.data(), r.parent.data(), cur, c, loc);
+                F.clear();
+                for (auto& l : loc) { F.insert(F.end(), l.v.begin(), l.v.end()); l.v.clear(); }
+                nf = F.size(); have_list = true;
+                eoff fd = 0;
+                #pragma omp parallel for reduction(+ : fd) num_threads(T)
+                for (long i = 0; i < (long)F.size(); ++i) fd += g.out_deg[F[i]];
+                fdeg = fd;
+            }
         }
         if (nf == 0) break;
         ++cur;

@@ -75,6 +75,46 @@ static l2::PRResult ref_pr(const CSR& o, const l2::PRParams& P) {
     return r;
 }
 
+static bool test_bfs_serial_cutoff() {
+    auto check_graph = [](const char* name, vid n, const std::vector<std::pair<vid, vid>>& edges) {
+        CSR out = build_csr(n, edges, false), in = build_csr(n, edges, true);
+        Graph g = build_graph(n, out.off.data(), out.adj.data(), in.off.data(), in.adj.data());
+        const std::vector<int32_t> reference = ref_bfs(out, 0);
+        for (int threads : {1, 2, 4, 8}) {
+            for (size_t cutoff : {size_t(0), size_t(2048)}) {
+                l2::Config c;
+                c.dir = l2::Dir::SparsePush;
+                c.par = l2::Par::EdgeAwareDynamicVertex;
+                c.simd = l2::Simd::Avx2;
+                c.threads = threads;
+                c.serial_cutoff_edges = cutoff;
+                const l2::BFSResult actual = l2::bfs(g, 0, c);
+                if (actual.level != reference) {
+                    std::fprintf(stderr, "L2 BFS cutoff mismatch: %s p=%d cutoff=%zu\n", name, threads,
+                                 cutoff);
+                    return false;
+                }
+            }
+        }
+        return true;
+    };
+
+    constexpr vid path_n = 10000;
+    std::vector<std::pair<vid, vid>> path_edges;
+    path_edges.reserve(size_t(path_n - 1) * 2);
+    for (vid v = 0; v + 1 < path_n; ++v) {
+        path_edges.emplace_back(v, v + 1);
+        path_edges.emplace_back(v + 1, v);
+    }
+    if (!check_graph("path", path_n, path_edges)) return false;
+
+    vid grid_n = 0;
+    const auto grid_edges = gen_edges("grid:64:64", grid_n);
+    if (!check_graph("grid", grid_n, grid_edges)) return false;
+    std::printf("L2 BFS serial cutoff: PASS\n");
+    return true;
+}
+
 // ---------- gate (standalone version of Member 1's rules) ----------
 static bool gate_bfs(const std::vector<int32_t>& a, const std::vector<int32_t>& b, std::string& why) {
     for (size_t i = 0; i < a.size(); ++i) if (a[i] != b[i]) { why = "level mismatch at v=" + std::to_string(i); return false; }
@@ -107,6 +147,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(argv[i], "--trials") && i + 1 < argc) trials = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--all-par")) all_par = true;
     }
+    if (!test_bfs_serial_cutoff()) return 1;
     vid n = 0; auto edges = gen_edges(spec, n);
     CSR out = build_csr(n, edges, false), in = build_csr(n, edges, true); edges.clear(); edges.shrink_to_fit();
     Graph g = build_graph(n, out.off.data(), out.adj.data(), in.off.data(), in.adj.data());

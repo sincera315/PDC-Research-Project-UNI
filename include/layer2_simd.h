@@ -17,6 +17,7 @@ struct Config {
     int    threads = 1;
     double hybrid_threshold = 0.05;     // pull if sum(out-degree of frontier) > thr * m  (same as Layer 1)
     size_t dynamic_grain    = 1024;     // vertices (or frontier entries) per chunk for DynamicVertex
+    vs::eoff serial_cutoff_edges = 2048; // BFS sparse-push levels below this edge count run serially; 0 disables
     bool   conflict_free_push = true;   // use the per-vector CFREE flag in SparsePush
     size_t static_below = 0;            // work lists shorter than this use static-vertex-parallel (0 = off)
 };

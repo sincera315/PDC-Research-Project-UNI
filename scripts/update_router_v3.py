@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild v3 router rows from existing correctness-gated candidate timings."""
+"""Rebuild router rows from existing correctness-gated candidate timings."""
 import argparse
 import csv
 from collections import OrderedDict
@@ -64,7 +64,8 @@ def add_v3_rows(rows, source_name):
         oracle_ms = min(float(row["min_ms"]) for row in candidates)
         route_row = dict(selected)
         route_row["layer"] = ROUTER_NAME
-        route_row["median_ms"] = route_row["min_ms"]
+        if "p25_ms" not in route_row:
+            route_row["median_ms"] = route_row["min_ms"]
         route_row["speedup"] = f"{float(route_row['seq_ms']) / float(route_row['min_ms']):.8g}"
         route_row["efficiency"] = (
             f"{float(route_row['seq_ms']) / float(route_row['min_ms']) / threads:.8g}"
@@ -89,32 +90,61 @@ def write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
-    args = parser.parse_args()
+    parser.add_argument(
+        "--input", action="append", dest="inputs", metavar="NAME=CSV",
+        help="dataset output name and source CSV; repeat for each dataset (default: v2 inputs)",
+    )
+    parser.add_argument("--suffix", default="v3", help="output version suffix (default: v3)")
+    args = parser.parse_args(argv)
     results_dir = args.results_dir
-    fields = None
+    inputs = []
+    if args.inputs:
+        for item in args.inputs:
+            name, separator, source_text = item.partition("=")
+            if not separator or not name or not source_text or Path(name).name != name:
+                parser.error(f"invalid --input {item!r}; expected NAME=CSV")
+            source = Path(source_text)
+            if not source.is_absolute() and not source.is_file():
+                source = results_dir / source
+            inputs.append((name, source))
+    else:
+        inputs = [(name, results_dir / f"{name}_v2.csv") for name in CSV_NAMES]
+
+    fields = []
     generated = []
-    for name in CSV_NAMES:
-        source = results_dir / f"{name}_v2.csv"
-        output = results_dir / f"{name}_v3.csv"
+    for name, source in inputs:
+        output = results_dir / f"{name}_{args.suffix}.csv"
         if not source.is_file():
             raise FileNotFoundError(f"missing source CSV: {source}")
         source_fields, rows = read_csv(source)
-        if fields is None:
-            fields = source_fields
-        elif source_fields != fields:
-            raise ValueError(f"{source}: CSV schema differs from earlier source")
+        if not source_fields:
+            raise ValueError(f"{source}: CSV has no header")
+        for field in source_fields:
+            if field not in fields:
+                fields.append(field)
+        if not rows:
+            raise ValueError(f"{source}: CSV has no data rows")
         rows = [row for row in rows if row["layer"] != ROUTER_NAME]
         router_rows = add_v3_rows(rows, str(source))
-        write_csv(output, fields, rows + router_rows)
+        output_rows = rows + router_rows
+        if source.resolve() != output.resolve():
+            write_csv(output, source_fields, output_rows)
+        elif not any(row["layer"] == ROUTER_NAME for row in read_csv(source)[1]):
+            raise ValueError(
+                f"{source}: output name matches input but no {ROUTER_NAME} rows exist; "
+                "choose a different --input name or suffix"
+            )
+        else:
+            print(f"{output}: input already has this name; left source unchanged")
         generated.extend(rows + router_rows)
         print(f"{output}: added {len(router_rows)} v3 router rows")
 
-    combined = results_dir / "all_v3.csv"
+    combined = results_dir / f"all_{args.suffix}.csv"
     write_csv(combined, fields, generated)
-    print(f"{combined}: {len(generated)} rows across all v2 measurement sets")
+    print(f"{combined}: {len(generated)} rows across {len(inputs)} measurement sets")
 
 
 if __name__ == "__main__":

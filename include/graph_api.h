@@ -147,6 +147,7 @@ struct ScheduleConfig {
   int num_threads = 1;
   int grain_size = 1024;                  // vertices per chunk (dynamic-vertex-parallel)
   eid_t target_edges_per_chunk = 16384;   // edges per chunk (edge-aware-dynamic-vertex-parallel)
+  eid_t serial_cutoff_edges = 2048;       // BFS sparse-push levels below this edge count run serially; 0 disables
   // DensePull-SparsePush: use DensePull when (sum of frontier out-degrees) > threshold * num_edges,
   // otherwise SparsePush.
   double hybrid_threshold = 0.05;

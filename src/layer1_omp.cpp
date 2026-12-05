@@ -135,7 +135,7 @@ BFSResult bfs_omp(const CSRGraph& g, vid_t src, const ScheduleConfig& cfg) {
 
   std::vector<vid_t> frontier{src}, next;
   eid_t frontier_out_edges = g.out_degree(src);
-  std::vector<Local> local(T);
+  std::vector<Local> local;
   vid_t reached = 1;
   std::int32_t depth = 0;
 
@@ -143,6 +143,7 @@ BFSResult bfs_omp(const CSRGraph& g, vid_t src, const ScheduleConfig& cfg) {
     const std::int32_t next_level = depth + 1;
     if (use_pull(cfg, g, frontier_out_edges)) {
       // DensePull (bottom-up): unreached v looks for any in-neighbour on the current level.
+      if (local.empty()) local.resize(T);
       for_range(n, cfg, edge_aware ? &in_bounds : nullptr, [&](std::size_t vi) {
         const vid_t v = vid_t(vi);
         if (load_level(&level[v]) != kUnreached) return;
@@ -157,13 +158,30 @@ BFSResult bfs_omp(const CSRGraph& g, vid_t src, const ScheduleConfig& cfg) {
           }
         }
       });
+      frontier_out_edges = gather(local, next);
+    } else if (frontier_out_edges < cfg.serial_cutoff_edges) {
+      // Small frontiers are cheaper to push serially; no atomics or per-thread frontier lists needed.
+      next.clear();
+      eid_t next_out_edges = 0;
+      for (const vid_t u : frontier) {
+        for (const vid_t* q = g.out_begin(u); q != g.out_end(u); ++q) {
+          const vid_t v = *q;
+          if (level[v] != kUnreached) continue;
+          level[v] = next_level;
+          parent[v] = std::int32_t(u);
+          next.push_back(v);
+          next_out_edges += g.out_degree(v);
+        }
+      }
+      frontier_out_edges = next_out_edges;
     } else {
       // SparsePush (top-down): CAS on level[v] decides the single winner that sets parent[v].
       std::vector<std::size_t> bounds;
       if (edge_aware) bounds = frontier_chunks(g, frontier, cfg.target_edges_per_chunk);
-      for_range(frontier.size(), cfg, edge_aware ? &bounds : nullptr, [&](std::size_t i) {
+      if (local.empty()) local.resize(T);
+
+      const auto visit = [&](std::size_t i, Local& mine) {
         const vid_t u = frontier[i];
-        Local& mine = local[omp_get_thread_num()];
         for (const vid_t* q = g.out_begin(u); q != g.out_end(u); ++q) {
           const vid_t v = *q;
           std::int32_t expected = kUnreached;
@@ -175,9 +193,12 @@ BFSResult bfs_omp(const CSRGraph& g, vid_t src, const ScheduleConfig& cfg) {
             mine.out_deg += g.out_degree(v);
           }
         }
+      };
+      for_range(frontier.size(), cfg, edge_aware ? &bounds : nullptr, [&](std::size_t i) {
+        visit(i, local[omp_get_thread_num()]);
       });
+      frontier_out_edges = gather(local, next);
     }
-    frontier_out_edges = gather(local, next);
     if (next.empty()) break;
     reached += vid_t(next.size());
     frontier.swap(next);

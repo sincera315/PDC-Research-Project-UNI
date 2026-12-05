@@ -36,6 +36,7 @@ l2::Config to_l2_config(const ScheduleConfig& cfg, l2::Simd simd, bool conflict_
   lc.simd = simd;
   lc.hybrid_threshold = cfg.hybrid_threshold;
   lc.dynamic_grain = std::size_t(std::max(1, cfg.grain_size));
+  lc.serial_cutoff_edges = cfg.serial_cutoff_edges;
   lc.conflict_free_push = conflict_free_push;
   return lc;
 }

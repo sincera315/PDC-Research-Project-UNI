@@ -7,11 +7,13 @@ BUILD    := build
 
 COMMON_OBJS := $(BUILD)/graph_io.o $(BUILD)/seq_baseline.o $(BUILD)/correctness_gate.o
 
-all: seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate test_router
+all: seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate test_router test_reorder
 
 $(BUILD)/seq_baseline.o: src/seq_baseline.cpp include/graph_api.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) $(SCALAR) -c $< -o $@
 $(BUILD)/%.o: src/%.cpp include/graph_api.h | $(BUILD)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+$(BUILD)/reorder.o: src/reorder.cpp include/reorder.h include/graph_api.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 $(BUILD)/main_seq.o: src/main_seq.cpp include/graph_api.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
@@ -35,11 +37,17 @@ test_layer1: $(COMMON_OBJS) $(BUILD)/layer1_omp.o $(BUILD)/test_layer1.o
 test_router: tests/test_router.cpp include/adaptive_selector.h
 	$(CXX) $(CXXFLAGS) $< -o $@
 
+$(BUILD)/test_reorder.o: tests/test_reorder.cpp include/reorder.h include/graph_api.h | $(BUILD)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+test_reorder: $(COMMON_OBJS) $(BUILD)/reorder.o $(BUILD)/test_reorder.o
+	$(CXX) $^ -o $@
+
 include Makefile.layer3
 
-test: selftest_seq test_layer1 test_layer2 test_layer2_gate test_router
+test: selftest_seq test_layer1 test_layer2 test_layer2_gate test_router test_reorder
 	./selftest_seq
 	./test_router
+	./test_reorder
 	python3 tests/test_router_v3.py
 	./test_layer1 --graph grid:100:100 --trials 1
 	./test_layer1 --graph rmat:13:8 --trials 1
@@ -50,5 +58,5 @@ test: selftest_seq test_layer1 test_layer2 test_layer2_gate test_router
 $(BUILD):
 	mkdir -p $(BUILD)
 clean:
-	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate test_router bench_suite membw
+	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate test_router test_reorder bench_suite membw
 .PHONY: all test clean l2test l3test

@@ -30,7 +30,30 @@ OMP_PLACES=cores OMP_PROC_BIND=close ./bench_suite \
 
 `--graphs` accepts comma-separated synthetic graph specs (`rmat:SCALE:EDGE_FACTOR`, `grid:ROWS:COLS`, `uniform:N:AVG_DEG`) or input paths. The benchmark reports `BENCH OK (0 gate failures)` on success and exits nonzero if any candidate fails the correctness gate. `--skip-dense-pull-bfs` optionally excludes pure DensePull BFS configurations; this is useful for very high-diameter graphs, where those configurations repeatedly scan the entire graph. It does not filter PageRankDelta configurations. `--usa-road-focused` selects edge-aware configurations only, uses AVX2 for Layer 2, omits pure DensePull BFS, and keeps all three directions for PageRankDelta. `make l3test` is a smaller hardware/benchmark run; it writes `results/bench.csv` and regenerates figures there, so avoid it if you need to preserve that intermediate file.
 
+Vertex reordering is optional and disabled by default. Pass `--reorder degree` to order vertices by descending total degree before the baseline and candidate kernels run; the BFS source is remapped, and all comparisons use the same reordered graph. The CSV records `reorder_ms` separately from kernel timings and labels the mode in its final `reorder` column.
+
 The benchmark also emits `L3-v3`. Its uniform-low-degree rule splits near-regular graphs (`skew < 2`, Layer 1 static) from more irregular low-degree graphs (`skew >= 2`, Layer 2 edge-aware SIMD, except BFS at `p=1`, which uses Layer 1 edge-aware). The threshold is based on the observed grid and USAroad results; treat v3 regret on those same graphs as in-sample, not as independent validation.
+
+## Measurement protocol
+
+The default is five timed trials per configuration (`--trials` sets the requested count); unusually slow configurations may be stopped after the first run, and the CSV's `trials` column records the actual count. Correctness is checked before timing is recorded. CSVs report the median and the p25–p75 range. For WSL2 runs, pin threads with `OMP_PLACES=cores OMP_PROC_BIND=close`; pinning does not eliminate timing noise from virtualization, hybrid P/E cores, host scheduling, or background activity, so interpret small differences cautiously.
+
+The checked-in LiveJournal results are p=8 only. To collect a new p=1,2,4,8 scaling series without replacing them, write to a new CSV:
+
+```sh
+OMP_PLACES=cores OMP_PROC_BIND=close ./bench_suite \
+  --graphs data/soc-LiveJournal1.txt --threads 1,2,4,8 --trials 5 \
+  --out results/livejournal_scaling.csv
+```
+
+## Held-out evaluation
+
+Router v3 thresholds remain frozen for held-out evaluation. These commands benchmark the two road graphs and a SNAP graph, then print router regret and write the table to `results/heldout_summary.md`:
+
+```sh
+OMP_PLACES=cores OMP_PROC_BIND=close ./bench_suite --graphs data/USA-road-d.CAL.gr,data/USA-road-d.FLA.gr,data/<social>.txt --threads 1,2,4,8 --trials 5 --out results/heldout.csv
+python3 scripts/eval_heldout.py results/heldout.csv
+```
 
 ## Datasets
 

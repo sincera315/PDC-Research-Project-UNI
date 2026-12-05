@@ -4,7 +4,7 @@
 
 This report compares sequential CSR baselines, OpenMP Layer 1 kernels, AVX2/OpenMP Vector-Sparse Layer 2 kernels, and the Layer 3 topology router for BFS and PageRankDelta. Candidate kernel outputs are checked against the sequential baseline before timings are recorded.
 
-The strongest p=8 result is 8.48x speedup for BFS on R-MAT. PageRankDelta speedup at p=8 ranges from 1.26x on the grid to 2.09x on USAroad. Performance is graph- and algorithm-dependent: some single-thread parallel runs are slower than the sequential baseline, and the best layer differs between graphs.
+The strongest p=8 result is 8.48x for BFS on R-MAT against the sequential baseline. This is not parallel scaling alone: the sequential BFS does not switch direction, while the best Layer 1 hybrid does, so part of the gain comes from doing less work. The best Layer 1 timings scale by about 3.71x from p=1 to p=8; see the [R-MAT BFS self-relative plot](./figs_selfrel/selfrel_rmat_18_16_bfs.png). PageRankDelta speedup at p=8 ranges from 1.26x on the grid to 2.09x on USAroad. Performance is graph- and algorithm-dependent: some single-thread parallel runs are slower than the sequential baseline, and the best layer differs between graphs.
 
 Router v3 separates near-regular grids from more irregular low-degree graphs using degree skew. Its geometric-mean regret is 1.034 over the 26 recorded graph/algorithm/thread cases, compared with 1.168 for the previous measured rule and 1.460 for the original specification rule. This is an **in-sample comparison**: the v3 split was motivated by the same grid and USAroad measurements used to calculate regret. It is not independent validation or evidence that the threshold generalizes to unseen graphs.
 
@@ -51,6 +51,8 @@ The prior uniform-low-degree category grouped the near-regular grid and USAroad 
 
 The split is supported by the recorded grid skew (1.001) and USAroad skew (3.735). It is tuned on those observed graphs, so the resulting regret is descriptive/in-sample. Validate on additional held-out graph families before treating it as a general topology rule.
 
+This exposes the original specification's uniform-low-degree contradiction for PageRankDelta: its uniform → Layer 2 rule is optimal on real USAroad (regret 1.0 at every measured thread count), but loses on the regular grid, where Layer 2 is 1.25–1.44x slower than the per-case oracle. Both graphs share the same coarse topology label, which is why v3 adds the skew split.
+
 | Router | Cases | Geometric-mean regret | Worst regret |
 |---|---:|---:|---:|
 | Previous measured rule | 26 | 1.168x | 2.180x |
@@ -69,8 +71,10 @@ Use the v3 CSVs for the router comparison and the v2 candidate measurements carr
 | LiveJournal scaling/ablations/router | [`final_lj_v3.csv`](./final_lj_v3.csv) | [`figs_lj_v3/`](./figs_lj_v3/) |
 | USAroad scaling/ablations/router | [`final_usa_v3.csv`](./final_usa_v3.csv) | [`figs_usa_v3/`](./figs_usa_v3/) |
 | Combined figures across all four recorded graph inputs | [`all_v3.csv`](./all_v3.csv) | [`figs_all_v3/`](./figs_all_v3/) |
+| Self-relative thread scaling | Existing Layer 1/Layer 2 candidates | [`figs_selfrel/`](./figs_selfrel/) |
 
 Each dataset figure folder contains `strong_<graph>_<algorithm>.png` scaling plots and `ablation_<graph>_<algorithm>.png` candidate comparisons. Each folder's `router_regret.png` summarizes the router rows in that CSV. The combined folder contains these plots for all graphs. The p=8 speedup table above is computed from the corresponding passing Layer 1/Layer 2 rows in these CSVs.
+Self-relative plots show T(1)/T(p) within each layer, not speedup over the sequential baseline; the best configuration may differ by thread count.
 
 ## Reproduction
 
