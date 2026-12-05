@@ -9,6 +9,8 @@ obj/layer2_simd.o: src/layer2_simd.cpp include/layer2_simd.h include/pr_semantic
 	@mkdir -p obj && $(CXX) $(L2FLAGS) -c $< -o $@
 test_layer2: tests/test_layer2.cpp obj/vector_sparse.o obj/layer2_simd.o
 	$(CXX) $(L2FLAGS) $^ -o $@
+test_layer2_gate: tests/test_layer2_gate.cpp $(COMMON_OBJS) $(BUILD)/layer2_bind.o obj/vector_sparse.o obj/layer2_simd.o
+	$(CXX) $(L2FLAGS) $^ -o $@
 l2test: test_layer2
 	./test_layer2 --graph rmat:14:16 --threads 1,2,4 --trials 2 --all-par
 	./test_layer2 --graph grid:200:200 --threads 1,2,4 --trials 2

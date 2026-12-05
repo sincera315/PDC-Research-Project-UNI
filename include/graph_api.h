@@ -81,12 +81,15 @@ void build_incoming_csr(CSRGraph& g);
 // Real-world formats.
 //   Text edge list (SNAP: LiveJournal, Twitter): "src dst" per line, '#'/'%' comments, 0-indexed.
 //   DIMACS .gr (USAroad):                        "p sp N M" header, "a u v w" lines, 1-indexed.
+//   Matrix Market .mtx:                         coordinate graph matrices, 1-indexed.
 //   Binary CSR (.csrbin):                        fast reload of a graph converted once.
 CSRGraph load_edge_list_text(const std::string& path, const BuildOptions& opt = {});
 CSRGraph load_dimacs_gr(const std::string& path, const BuildOptions& opt = {});
+CSRGraph load_matrix_market(const std::string& path, const BuildOptions& opt = {});
 CSRGraph load_csr_binary(const std::string& path, bool build_incoming = true);
 void save_csr_binary(const CSRGraph& g, const std::string& path);
-// Dispatch on extension: ".gr" -> DIMACS, ".csrbin" -> binary, anything else -> text edge list.
+// Dispatch on extension: ".gr" -> DIMACS, ".mtx" -> Matrix Market, ".csrbin" -> binary,
+// anything else -> text edge list.
 CSRGraph load_graph(const std::string& path, const BuildOptions& opt = {});
 
 // Synthetic generators (deterministic given the seed).

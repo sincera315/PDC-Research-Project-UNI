@@ -1,6 +1,7 @@
 // graph_io.cpp -- CSR construction, loaders, synthetic generators.
 #include "graph_api.h"
 
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -145,6 +146,69 @@ CSRGraph load_dimacs_gr(const std::string& path, const BuildOptions& opt) {
   return build_csr(n, std::move(edges), opt);
 }
 
+CSRGraph load_matrix_market(const std::string& path, const BuildOptions& opt) {
+  FilePtr f = open_or_throw(path, "r");
+  char line[4096];
+  if (!std::fgets(line, sizeof line, f.get()))
+    throw std::runtime_error("empty Matrix Market file: " + path);
+
+  char object[16], format[16], field[16], symmetry[16];
+  if (std::sscanf(line, "%%%%MatrixMarket %15s %15s %15s %15s", object, format, field,
+                  symmetry) != 4)
+    throw std::runtime_error("invalid Matrix Market header: " + path);
+  auto lowercase = [](char* text) {
+    for (; *text; ++text) *text = char(std::tolower(static_cast<unsigned char>(*text)));
+  };
+  lowercase(object);
+  lowercase(format);
+  lowercase(field);
+  lowercase(symmetry);
+  if (std::strcmp(object, "matrix") != 0 || std::strcmp(format, "coordinate") != 0 ||
+      (std::strcmp(field, "pattern") != 0 && std::strcmp(field, "integer") != 0 &&
+       std::strcmp(field, "real") != 0) ||
+      (std::strcmp(symmetry, "general") != 0 && std::strcmp(symmetry, "symmetric") != 0))
+    throw std::runtime_error("unsupported Matrix Market graph format: " + path);
+
+  unsigned long long rows = 0, cols = 0, declared_edges = 0;
+  bool have_dimensions = false;
+  while (std::fgets(line, sizeof line, f.get())) {
+    const char* p = line;
+    while (*p == ' ' || *p == '\t') ++p;
+    if (*p == '%' || *p == '\n' || *p == '\0' || *p == '\r') continue;
+    if (std::sscanf(p, "%llu %llu %llu", &rows, &cols, &declared_edges) != 3)
+      throw std::runtime_error("invalid Matrix Market dimensions: " + path);
+    have_dimensions = true;
+    break;
+  }
+  if (!have_dimensions || rows != cols)
+    throw std::runtime_error("Matrix Market graph must have square dimensions: " + path);
+  const vid_t n = checked_vid(rows);
+  if (declared_edges > std::numeric_limits<std::size_t>::max())
+    throw std::runtime_error("Matrix Market edge count exceeds addressable memory: " + path);
+
+  EdgeList edges;
+  edges.reserve(std::size_t(declared_edges));
+  unsigned long long entries = 0;
+  while (std::fgets(line, sizeof line, f.get())) {
+    const char* p = line;
+    while (*p == ' ' || *p == '\t') ++p;
+    if (*p == '%' || *p == '\n' || *p == '\0' || *p == '\r') continue;
+    unsigned long long row = 0, col = 0;
+    if (std::sscanf(p, "%llu %llu", &row, &col) != 2 || row == 0 || col == 0 ||
+        row > rows || col > cols)
+      throw std::runtime_error("invalid Matrix Market coordinate in: " + path);
+    edges.emplace_back(checked_vid(row - 1), checked_vid(col - 1));
+    if (++entries > declared_edges)
+      throw std::runtime_error("Matrix Market contains more entries than declared: " + path);
+  }
+  if (entries != declared_edges)
+    throw std::runtime_error("Matrix Market entry count does not match dimensions: " + path);
+
+  BuildOptions build_options = opt;
+  if (std::strcmp(symmetry, "symmetric") == 0) build_options.symmetrize = true;
+  return build_csr(n, std::move(edges), build_options);
+}
+
 namespace {
 struct BinHeader {
   char magic[8];
@@ -185,6 +249,7 @@ CSRGraph load_csr_binary(const std::string& path, bool build_incoming) {
 
 CSRGraph load_graph(const std::string& path, const BuildOptions& opt) {
   if (ends_with(path, ".gr")) return load_dimacs_gr(path, opt);
+  if (ends_with(path, ".mtx")) return load_matrix_market(path, opt);
   if (ends_with(path, ".csrbin")) return load_csr_binary(path, opt.build_incoming);
   return load_edge_list_text(path, opt);
 }

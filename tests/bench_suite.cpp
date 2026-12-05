@@ -77,15 +77,16 @@ static bool gate_pr(const pdc::PRDeltaResult& t, const pdc::PRDeltaResult& s) {
         if ((a > b ? a - b : b - a) > tol) return false; }
     return true;
 }
-static int find_cand(const std::vector<Cand>& cs, const l3::Route& r, bool& fallback) {
+static int find_cand(const std::vector<Cand>& cs, const std::vector<double>& tm,
+                     const l3::Route& r, bool& fallback) {
     fallback = false;
     for (size_t i = 0; i < cs.size(); ++i)
-        if (cs[i].layer == r.layer && cs[i].dir == r.dir && cs[i].par == r.par && (r.layer == Layer::Layer1 || cs[i].simd == r.simd)) return (int)i;
+        if (tm[i] != INF && cs[i].layer == r.layer && cs[i].dir == r.dir && cs[i].par == r.par && (r.layer == Layer::Layer1 || cs[i].simd == r.simd)) return (int)i;
     fallback = true;
     l2::Par alt = r.par == l2::Par::EdgeAwareDynamicVertex ? l2::Par::DynamicVertex : r.par;
     for (size_t i = 0; i < cs.size(); ++i)
-        if (cs[i].layer == r.layer && cs[i].dir == r.dir && cs[i].par == alt && (r.layer == Layer::Layer1 || cs[i].simd == r.simd)) return (int)i;
-    for (size_t i = 0; i < cs.size(); ++i) if (cs[i].layer == r.layer && cs[i].dir == r.dir) return (int)i;
+        if (tm[i] != INF && cs[i].layer == r.layer && cs[i].dir == r.dir && cs[i].par == alt && (r.layer == Layer::Layer1 || cs[i].simd == r.simd)) return (int)i;
+    for (size_t i = 0; i < cs.size(); ++i) if (tm[i] != INF && cs[i].layer == r.layer && cs[i].dir == r.dir) return (int)i;
     return -1;
 }
 
@@ -103,6 +104,7 @@ static Meas measure(Run&& run, Gate&& gate, double seq_ms, int trials, double sl
 int main(int argc, char** argv) {
     std::string graphs = "rmat:16:16,grid:300:300", out_csv = "results/bench.csv", algos = "bfs,prdelta", set = "core";
     std::vector<int> threads{1, 2, 4, 8, 12}; int trials = 5; double slow_factor = 20;
+    bool skip_dense_pull_bfs = false, usa_road_focused = false;
     l3::SelectorParams SP;
     for (int i = 1; i < argc; ++i) {
         auto nx = [&]() { return std::string(i + 1 < argc ? argv[++i] : ""); };
@@ -110,6 +112,8 @@ int main(int argc, char** argv) {
         if (a == "--graphs") graphs = nx(); else if (a == "--out") out_csv = nx(); else if (a == "--algos") algos = nx();
         else if (a == "--set") set = nx(); else if (a == "--trials") trials = atoi(nx().c_str());
         else if (a == "--slow-factor") slow_factor = atof(nx().c_str()); 
+        else if (a == "--skip-dense-pull-bfs") skip_dense_pull_bfs = true;
+        else if (a == "--usa-road-focused") usa_road_focused = true;
         else if (a == "--threads") { threads.clear(); std::stringstream ss(nx()); std::string t; while (std::getline(ss, t, ',')) threads.push_back(atoi(t.c_str())); }
         else if (a == "--static-below") SP.static_below = atol(nx().c_str());
         else if (a == "--low-avg-deg") SP.low_avg_deg = atof(nx().c_str());
@@ -155,6 +159,12 @@ int main(int argc, char** argv) {
                 std::vector<double> tm(cands.size(), INF);
                 for (size_t ci = 0; ci < cands.size(); ++ci) {
                     auto& c = cands[ci]; Meas m;
+                    if (algo == 0 && skip_dense_pull_bfs && c.dir == l2::Dir::DensePull) continue;
+                    if (usa_road_focused &&
+                        (c.par != l2::Par::EdgeAwareDynamicVertex ||
+                         (c.layer == Layer::Layer2 && c.simd != l2::Simd::Avx2) ||
+                         (algo == 0 && c.dir == l2::Dir::DensePull)))
+                        continue;
                     if (algo == 0) m = measure([&] { return c.bfs(src, p); }, [&](const std::vector<int32_t>& r) { return gate_bfs(r, bref); }, seq, trials, slow_factor);
                     else           m = measure([&] { return c.pr(p); }, [&](const pdc::PRDeltaResult& r) { return gate_pr(r, pref); }, seq, trials, slow_factor);
                     if (!m.ok) ++fails; else tm[ci] = m.mn;
@@ -167,7 +177,7 @@ int main(int argc, char** argv) {
                 printf("[%s p=%-2d] oracle: %-70s %9.2f ms (%.2fx)\n", an, p, cands[best].name.c_str(), oracle, seq / oracle);
                 struct R { const char* nm; l3::Route r; };
                 for (auto& rr : {R{"L3-measured", l3::route_measured(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}, R{"L3-spec", l3::route_spec(M, algo ? Algo::PRDelta : Algo::BFS, p, SP)}}) {
-                    bool fb; int ci = find_cand(cands, rr.r, fb);
+                    bool fb; int ci = find_cand(cands, tm, rr.r, fb);
                     if (ci < 0 || tm[ci] == INF) { printf("          %-12s -> no usable candidate\n", rr.nm); continue; }
                     double regret = tm[ci] / oracle; regrets[rr.nm].push_back(regret);
                     printf("          %-12s -> %-70s %9.2f ms  regret %.2fx%s\n", rr.nm, cands[ci].name.c_str(), tm[ci], regret, fb ? " (fallback cand)" : "");

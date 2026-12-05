@@ -32,7 +32,7 @@ $(BUILD)/test_layer1.o: tests/test_layer1.cpp include/layer1_omp.h include/graph
 test_layer1: $(COMMON_OBJS) $(BUILD)/layer1_omp.o $(BUILD)/test_layer1.o
 	$(CXX) $(OMPFLAGS) $^ -o $@
 
-include Makefile.layer2
+include Makefile.layer3
 
 test: selftest_seq test_layer1 test_layer2 test_layer2_gate
 	./selftest_seq
@@ -45,5 +45,5 @@ test: selftest_seq test_layer1 test_layer2 test_layer2_gate
 $(BUILD):
 	mkdir -p $(BUILD)
 clean:
-	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate
-.PHONY: all test clean
+	rm -rf $(BUILD) obj seq_baseline selftest_seq test_layer1 test_layer2 test_layer2_gate bench_suite membw
+.PHONY: all test clean l2test l3test

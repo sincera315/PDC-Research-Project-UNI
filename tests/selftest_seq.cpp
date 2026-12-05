@@ -29,6 +29,13 @@ static std::vector<double> power_iteration(const CSRGraph& g, double d, int iter
 }
 
 static void test_tiny() {
+  const CSRGraph mtx = load_graph("tests/data/symmetric_small.mtx");
+  CHECK(mtx.num_vertices == 4 && mtx.num_edges() == 4 && mtx.symmetric,
+        "Matrix Market symmetric graph dimensions");
+  CHECK(mtx.has_out_edge(0, 1) && mtx.has_out_edge(1, 0) && mtx.has_out_edge(1, 2) &&
+            mtx.has_out_edge(2, 1) && !mtx.has_out_edge(2, 2),
+        "Matrix Market one-based coordinates and diagonal handling");
+
   // 0->1, 0->2, 1->3, 2->3, 3->4 ; vertex 5 isolated
   CSRGraph g = build_csr(6, {{0, 1}, {0, 2}, {1, 3}, {2, 3}, {3, 4}});
   BFSResult r = bfs_sequential_csr(g, 0);

@@ -78,7 +78,7 @@ BFSKernel make_l2_bfs(const vs::Graph& vg, l2::Simd simd, bool conflict_free_pus
 }
 
 PRDeltaKernel make_l2_pagerank_delta(const vs::Graph& vg, l2::Simd simd, bool conflict_free_push) {
-  return [&vg, simd, conflict_free_push](const CSRGraph&, const PRDeltaParams& p,
+  return [&vg, simd, conflict_free_push](const CSRGraph& g, const PRDeltaParams& p,
                                          const ScheduleConfig& cfg) -> PRDeltaResult {
     const l2::Config lc = to_l2_config(cfg, simd, conflict_free_push);
     const l2::PRParams lp{p.damping, 0.0, p.epsilon, p.max_iterations};
@@ -86,7 +86,9 @@ PRDeltaKernel make_l2_pagerank_delta(const vs::Graph& vg, l2::Simd simd, bool co
 
     PRDeltaResult out;
     out.rank = std::move(r.rank);
-    out.frontier_sizes = std::move(r.frontier_sizes);
+    out.frontier_sizes.resize(r.iterations);
+    for (int i = 0; i < r.iterations; ++i)
+      out.frontier_sizes[i] = i == 0 ? g.num_vertices : r.frontier_sizes[i - 1];
     out.iterations = r.iterations;
     return out;
   };
