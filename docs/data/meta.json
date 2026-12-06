@@ -1,0 +1,15 @@
+{
+  "source": [
+    "results/final_main_v5.csv",
+    "results/final_usa_v5.csv",
+    "results/final_lj_v5.csv",
+    "results/all_v5.csv",
+    "results/livejournal_prdelta_scaling.csv",
+    "results/heldout.csv",
+    "results/final_weak.csv",
+    "results/hw_report.md",
+    "results/variability/summary.md"
+  ],
+  "build_date": "2026-12-07",
+  "git_commit": "f1a163a"
+}

@@ -1,0 +1,2312 @@
+{
+  "sources": [
+    "results/final_main_v5.csv",
+    "results/final_usa_v5.csv",
+    "results/final_lj_v5.csv",
+    "results/all_v5.csv",
+    "results/livejournal_prdelta_scaling.csv",
+    "results/heldout.csv",
+    "results/final_weak.csv",
+    "results/hw_report.md",
+    "results/PROVENANCE.md",
+    "results/variability/summary.md"
+  ],
+  "metrics": {
+    "speedup": "S(p) = \\frac{T_{\\mathrm{seq}}}{T_p}",
+    "efficiency": "E(p) = \\frac{S(p)}{p}",
+    "regret": "R = \\frac{T_{\\mathrm{router}}}{T_{\\mathrm{best}}}"
+  },
+  "machine": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "hardwareThreads": 12,
+    "memory": "15Gi",
+    "numaNodes": 1,
+    "simd": {
+      "avx2": true,
+      "avx512f": false
+    },
+    "simdNames": [
+      "AVX2",
+      "No AVX-512"
+    ],
+    "bandwidth": [
+      {
+        "threads": 1,
+        "gigabytesPerSecond": 22.2
+      },
+      {
+        "threads": 2,
+        "gigabytesPerSecond": 25.8
+      },
+      {
+        "threads": 4,
+        "gigabytesPerSecond": 28.0
+      },
+      {
+        "threads": 8,
+        "gigabytesPerSecond": 27.4
+      },
+      {
+        "threads": 12,
+        "gigabytesPerSecond": 27.7
+      }
+    ],
+    "environment": "WSL2"
+  },
+  "bfsSchedule": {
+    "serialCutoffEdges": 2048
+  },
+  "correctnessGate": {
+    "bfs": "BFS levels must match the sequential baseline exactly.",
+    "pagerankDelta": "PageRankDelta L1 error must be below 1e-6 before timing."
+  },
+  "graphs": [
+    {
+      "id": "rmat:18:16",
+      "label": "R-MAT",
+      "dataset": "in-sample",
+      "topology": "skewed",
+      "nodes": 262144,
+      "edges": 3939201,
+      "averageDegree": 15.0269,
+      "maximumDegree": 15817,
+      "skew": 1052.582
+    },
+    {
+      "id": "grid:1000:1000",
+      "label": "Grid",
+      "dataset": "in-sample",
+      "topology": "uniform-low-degree",
+      "nodes": 1000000,
+      "edges": 3996000,
+      "averageDegree": 3.996,
+      "maximumDegree": 4,
+      "skew": 1.001
+    },
+    {
+      "id": "data/road-road-usa.mtx",
+      "label": "USAroad",
+      "dataset": "in-sample",
+      "topology": "uniform-low-degree",
+      "nodes": 23947347,
+      "edges": 57708624,
+      "averageDegree": 2.4098,
+      "maximumDegree": 9,
+      "skew": 3.735
+    },
+    {
+      "id": "data/soc-LiveJournal1.txt",
+      "label": "LiveJournal",
+      "dataset": "in-sample",
+      "topology": "skewed",
+      "nodes": 4847571,
+      "edges": 68475391,
+      "averageDegree": 14.1257,
+      "maximumDegree": 20292,
+      "skew": 1436.529
+    },
+    {
+      "id": "data/soc-pokec-relationships.txt",
+      "label": "soc-Pokec",
+      "dataset": "held-out",
+      "topology": "skewed",
+      "nodes": 1632804,
+      "edges": 30622564,
+      "averageDegree": 18.7546,
+      "maximumDegree": 8763,
+      "skew": 467.246
+    },
+    {
+      "id": "data/roadNet-CA.txt",
+      "label": "roadNet-CA",
+      "dataset": "held-out",
+      "topology": "uniform-low-degree",
+      "nodes": 1971281,
+      "edges": 5533214,
+      "averageDegree": 2.8069,
+      "maximumDegree": 12,
+      "skew": 4.275
+    }
+  ],
+  "threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "algorithms": [
+    {
+      "id": "bfs",
+      "label": "BFS"
+    },
+    {
+      "id": "prdelta",
+      "label": "PageRankDelta"
+    }
+  ],
+  "layers": [
+    {
+      "id": "baseline",
+      "label": "Baseline",
+      "detail": "Sequential scalar CSR"
+    },
+    {
+      "id": "L1",
+      "label": "Layer 1",
+      "detail": "OpenMP CSR kernels"
+    },
+    {
+      "id": "L2",
+      "label": "Layer 2",
+      "detail": "Vector-Sparse SIMD kernels"
+    },
+    {
+      "id": "L3",
+      "label": "Layer 3",
+      "detail": "Adaptive router"
+    }
+  ],
+  "vectorSparse": {
+    "totalBits": 64,
+    "neighborBits": 48,
+    "metadataBits": 16,
+    "neighborDescription": "Neighbour ID",
+    "metadataDescription": "Validity, padding flags, and metadata",
+    "denseGrouping": "VSD: grouped by destination",
+    "sparseGrouping": "VSS: grouped by source"
+  },
+  "performance": [
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 1,
+      "layer": "L1",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "medianMs": 23.1756,
+      "minMs": 22.9818,
+      "p25Ms": 23.0787,
+      "p75Ms": 26.692,
+      "sequentialMs": 15.2298,
+      "speedup": 0.65714803500233,
+      "speedupP25": 0.6599071871465897,
+      "speedupP75": 0.5705754533193466,
+      "efficiency": 0.65714803500233,
+      "selfSpeedup": 1.0,
+      "trials": 3
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 2,
+      "layer": "L1",
+      "configuration": "L1/SparsePush/static-vertex-parallel",
+      "medianMs": 14.3649,
+      "minMs": 13.3837,
+      "p25Ms": 13.8743,
+      "p75Ms": 14.6967,
+      "sequentialMs": 15.2298,
+      "speedup": 1.060209260071424,
+      "speedupP25": 1.097698622633214,
+      "speedupP75": 1.036273449141644,
+      "efficiency": 0.530104630035712,
+      "selfSpeedup": 1.6133492053547187,
+      "trials": 3
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 4,
+      "layer": "L1",
+      "configuration": "L1/SparsePush/static-vertex-parallel",
+      "medianMs": 15.3558,
+      "minMs": 15.0108,
+      "p25Ms": 15.1833,
+      "p75Ms": 17.8773,
+      "sequentialMs": 15.2298,
+      "speedup": 0.9917946313445082,
+      "speedupP25": 1.0030625753294737,
+      "speedupP75": 0.8519071671896762,
+      "efficiency": 0.24794865783612705,
+      "selfSpeedup": 1.5092408080334465,
+      "trials": 3
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 8,
+      "layer": "L1",
+      "configuration": "L1/SparsePush/static-vertex-parallel",
+      "medianMs": 14.8951,
+      "minMs": 14.5556,
+      "p25Ms": 14.7253,
+      "p75Ms": 15.2355,
+      "sequentialMs": 15.2298,
+      "speedup": 1.0224704768682318,
+      "speedupP25": 1.0342607620897366,
+      "speedupP75": 0.9996258737816284,
+      "efficiency": 0.12780880960852897,
+      "selfSpeedup": 1.555921074715846,
+      "trials": 3
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "layer": "L1",
+      "configuration": "L1/SparsePush/static-vertex-parallel",
+      "medianMs": 276.875,
+      "minMs": 268.902,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 189.225,
+      "speedup": 0.683431151241535,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.683431151241535,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "layer": "L1",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "medianMs": 186.431,
+      "minMs": 182.43,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 189.225,
+      "speedup": 1.014986777950019,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.5074933889750095,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "layer": "L1",
+      "configuration": "L1/SparsePush/static-vertex-parallel",
+      "medianMs": 168.829,
+      "minMs": 165.439,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 189.225,
+      "speedup": 1.1208086288493089,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.2802021572123272,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "layer": "L1",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "medianMs": 153.958,
+      "minMs": 149.594,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 189.225,
+      "speedup": 1.229068966861092,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.1536336208576365,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 1,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 3.5036,
+      "minMs": 3.48875,
+      "p25Ms": 3.49617,
+      "p75Ms": 3.54341,
+      "sequentialMs": 11.455,
+      "speedup": 3.2694942345016553,
+      "speedupP25": 3.2764425070863257,
+      "speedupP75": 3.2327616617890675,
+      "efficiency": 3.2694942345016553,
+      "selfSpeedup": 1.0,
+      "trials": 3
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 2,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+      "medianMs": 2.24378,
+      "minMs": 2.17758,
+      "p25Ms": 2.21068,
+      "p75Ms": 2.48401,
+      "sequentialMs": 11.455,
+      "speedup": 5.1052242198433,
+      "speedupP25": 5.18166356053341,
+      "speedupP75": 4.611495122805463,
+      "efficiency": 2.55261210992165,
+      "selfSpeedup": 1.561472158589523,
+      "trials": 3
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 4,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 1.94976,
+      "minMs": 1.88624,
+      "p25Ms": 1.918,
+      "p75Ms": 1.9978,
+      "sequentialMs": 11.455,
+      "speedup": 5.875082061381914,
+      "speedupP25": 5.972367049009385,
+      "speedupP75": 5.733807187906697,
+      "efficiency": 1.4687705153454784,
+      "selfSpeedup": 1.7969391104546202,
+      "trials": 3
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 8,
+      "layer": "L1",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "medianMs": 1.60585,
+      "minMs": 1.32001,
+      "p25Ms": 1.46293,
+      "p75Ms": 3.38248,
+      "sequentialMs": 11.455,
+      "speedup": 7.133293894199333,
+      "speedupP25": 7.830176426759995,
+      "speedupP75": 3.386568434994442,
+      "efficiency": 0.8916617367749167,
+      "selfSpeedup": 4.030133574119625,
+      "trials": 3
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+      "medianMs": 438.669,
+      "minMs": 427.052,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 431.636,
+      "speedup": 0.983967410507695,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.983967410507695,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "layer": "L2",
+      "configuration": "L2/DensePull/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 300.835,
+      "minMs": 295.991,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 431.636,
+      "speedup": 1.4347931590406704,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.7173965795203352,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 277.842,
+      "minMs": 268.887,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 431.636,
+      "speedup": 1.5535304237660255,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.38838260594150636,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "layer": "L2",
+      "configuration": "L2/DensePull/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 275.658,
+      "minMs": 258.965,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 431.636,
+      "speedup": 1.5658388292739553,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.19572985365924442,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+      "medianMs": 367.789,
+      "minMs": 354.562,
+      "p25Ms": 361.397,
+      "p75Ms": 393.41,
+      "sequentialMs": 710.21,
+      "speedup": 1.9310256696094774,
+      "speedupP25": 1.9651795670689023,
+      "speedupP75": 1.8052667700363487,
+      "efficiency": 1.9310256696094774,
+      "selfSpeedup": 1.0,
+      "trials": 7
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 280.134,
+      "minMs": 271.268,
+      "p25Ms": 277.977,
+      "p75Ms": 294.8,
+      "sequentialMs": 710.21,
+      "speedup": 2.535250987027637,
+      "speedupP25": 2.5549236087877776,
+      "speedupP75": 2.409124830393487,
+      "efficiency": 1.2676254935138185,
+      "selfSpeedup": 1.3129038245982279,
+      "trials": 7
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "layer": "L1",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "medianMs": 275.36,
+      "minMs": 214.149,
+      "p25Ms": 256.044,
+      "p75Ms": 298.797,
+      "sequentialMs": 710.21,
+      "speedup": 2.5792054038349796,
+      "speedupP25": 2.7737810688787867,
+      "speedupP75": 2.376898027757976,
+      "efficiency": 0.6448013509587449,
+      "selfSpeedup": 1.678489976757699,
+      "trials": 7
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "layer": "L1",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "medianMs": 199.488,
+      "minMs": 182.892,
+      "p25Ms": 198.124,
+      "p75Ms": 211.134,
+      "sequentialMs": 710.21,
+      "speedup": 3.560164019890921,
+      "speedupP25": 3.5846742444125903,
+      "speedupP75": 3.363787926151165,
+      "efficiency": 0.4450205024863651,
+      "selfSpeedup": 2.3168762030798846,
+      "trials": 7
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 27717.4,
+      "minMs": 27494.3,
+      "p25Ms": 27605.9,
+      "p75Ms": 29076.3,
+      "sequentialMs": 21973.0,
+      "speedup": 0.7927511238427847,
+      "speedupP25": 0.7959530390242665,
+      "speedupP75": 0.7557013787861592,
+      "efficiency": 0.7927511238427847,
+      "selfSpeedup": null,
+      "trials": 3
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 20382.1,
+      "minMs": 18421.7,
+      "p25Ms": 19401.9,
+      "p75Ms": 20629.1,
+      "sequentialMs": 21973.0,
+      "speedup": 1.0780537824856125,
+      "speedupP25": 1.1325179492730093,
+      "speedupP75": 1.0651458376759044,
+      "efficiency": 0.5390268912428062,
+      "selfSpeedup": null,
+      "trials": 3
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+      "medianMs": 15315.1,
+      "minMs": 15091.1,
+      "p25Ms": 15203.1,
+      "p75Ms": 16231.5,
+      "sequentialMs": 21973.0,
+      "speedup": 1.4347278176440246,
+      "speedupP25": 1.4452973406739416,
+      "speedupP75": 1.3537257801189047,
+      "efficiency": 0.35868195441100614,
+      "selfSpeedup": null,
+      "trials": 3
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+      "medianMs": 12682.1,
+      "minMs": 12067.7,
+      "p25Ms": 12374.9,
+      "p75Ms": 12889.7,
+      "sequentialMs": 21973.0,
+      "speedup": 1.7325994906206386,
+      "speedupP25": 1.7756103079620846,
+      "speedupP75": 1.70469444595297,
+      "efficiency": 0.21657493632757982,
+      "selfSpeedup": null,
+      "trials": 3
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 1,
+      "layer": "L2",
+      "configuration": "L2/SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 1539.0,
+      "minMs": 1466.21,
+      "p25Ms": 1502.61,
+      "p75Ms": 1575.47,
+      "sequentialMs": 1103.33,
+      "speedup": 0.7169135802469135,
+      "speedupP25": 0.7342756936264233,
+      "speedupP75": 0.7003180003427548,
+      "efficiency": 0.7169135802469135,
+      "selfSpeedup": 1.0,
+      "trials": 3
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 2,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 1213.16,
+      "minMs": 1207.01,
+      "p25Ms": 1210.08,
+      "p75Ms": 1232.74,
+      "sequentialMs": 1103.33,
+      "speedup": 0.9094678360644927,
+      "speedupP25": 0.911782692053418,
+      "speedupP75": 0.8950224702694809,
+      "efficiency": 0.45473391803224633,
+      "selfSpeedup": 1.2685878202380558,
+      "trials": 3
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 4,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 1038.15,
+      "minMs": 974.901,
+      "p25Ms": 1006.52,
+      "p75Ms": 1060.89,
+      "sequentialMs": 1103.33,
+      "speedup": 1.062784761354332,
+      "speedupP25": 1.0961828875730237,
+      "speedupP75": 1.040004147461094,
+      "efficiency": 0.265696190338583,
+      "selfSpeedup": 1.482444733420026,
+      "trials": 3
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 8,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 871.643,
+      "minMs": 858.125,
+      "p25Ms": 864.884,
+      "p75Ms": 882.731,
+      "sequentialMs": 1103.33,
+      "speedup": 1.265804922428104,
+      "speedupP25": 1.2756970877019345,
+      "speedupP75": 1.2499051239845433,
+      "efficiency": 0.158225615303513,
+      "selfSpeedup": 1.765631112737669,
+      "trials": 3
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 30042.1,
+      "minMs": 27753.7,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 27896.5,
+      "speedup": 0.9285802257498644,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.9285802257498644,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "layer": "L2",
+      "configuration": "L2/DensePull/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 18813.4,
+      "minMs": 18072.6,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 27896.5,
+      "speedup": 1.4827994939776967,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.7413997469888484,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "layer": "L2",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 15172.6,
+      "minMs": 15094.1,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 27896.5,
+      "speedup": 1.83861038978158,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.459652597445395,
+      "selfSpeedup": null,
+      "trials": null
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "layer": "L2",
+      "configuration": "L2/DensePull/edge-aware-dynamic-vertex-parallel/avx2",
+      "medianMs": 14183.3,
+      "minMs": 13939.1,
+      "p25Ms": null,
+      "p75Ms": null,
+      "sequentialMs": 27896.5,
+      "speedup": 1.9668553862641276,
+      "speedupP25": null,
+      "speedupP75": null,
+      "efficiency": 0.24585692328301595,
+      "selfSpeedup": null,
+      "trials": null
+    }
+  ],
+  "routerRegrets": [
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03985
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.95549
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.00316
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.90548
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.01564
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.36594
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.66507
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.33245
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.94817
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.42132
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 3.31777
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 2.76064
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.09233
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 2.50941
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.98256
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.09899
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.9081
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.79905
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.08473
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.72311
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.24744
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0039
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.41976
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.08969
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.44189
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.44285
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0398535
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0031641
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.0156449
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.3324477
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.4213259
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0923356
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0989861
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.084726
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0039029
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0896886
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.04242
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.10916
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.33796
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.04316
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.00699
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.43827
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.52255
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.64368
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.22341
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.15906
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.0424223
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0431607
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0558
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.325
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.03092
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.27457
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.03754
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0557984
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.0375413
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03965
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.65646
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03965
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 3.05085
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.98885
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03315
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.42795
+    },
+    {
+      "dataset": "in-sample",
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03315
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.37156
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.22743
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.03728
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.22743
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.01142
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.16588
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.01142
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.1355
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.0899
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "regret": 1.1355
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.01606
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 3.78725
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.01606
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 3.49904
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.02927
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.6099
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.02927
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03189
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.6815
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.03189
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.16808
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.43709
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.09883
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 2.87155
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.29744
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.11096
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.01071
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.01071
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-measured",
+      "configuration": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "regret": 1.02431
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-spec",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    },
+    {
+      "dataset": "held-out",
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "router": "L3-v3",
+      "configuration": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "regret": 1.0
+    }
+  ],
+  "weakScaling": [
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L1",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "minimumMs": 0.845072,
+      "relativeTime": 1.0
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L1",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "minimumMs": 1.14259,
+      "relativeTime": 0.7396108840441453
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L1",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "minimumMs": 1.75607,
+      "relativeTime": 0.48122910817905895
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L1",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "minimumMs": 2.71051,
+      "relativeTime": 0.31177601263230903
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L2",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "minimumMs": 0.673829,
+      "relativeTime": 1.0
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L2",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "minimumMs": 1.12658,
+      "relativeTime": 0.5981190860835449
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L2",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "minimumMs": 2.20472,
+      "relativeTime": 0.30563019340324393
+    },
+    {
+      "algorithm": "bfs",
+      "algorithmLabel": "BFS",
+      "layer": "L2",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "minimumMs": 4.36809,
+      "relativeTime": 0.1542617024832364
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L1",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "minimumMs": 127.388,
+      "relativeTime": 1.0
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L1",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "minimumMs": 237.824,
+      "relativeTime": 0.535639800861141
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L1",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "minimumMs": 438.448,
+      "relativeTime": 0.2905430062401927
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L1",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "minimumMs": 981.373,
+      "relativeTime": 0.12980589439489368
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L2",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "minimumMs": 92.7069,
+      "relativeTime": 1.0
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L2",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "minimumMs": 132.439,
+      "relativeTime": 0.699996979741617
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L2",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "minimumMs": 251.835,
+      "relativeTime": 0.3681255584013342
+    },
+    {
+      "algorithm": "prdelta",
+      "algorithmLabel": "PageRankDelta",
+      "layer": "L2",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "minimumMs": 527.728,
+      "relativeTime": 0.17567174756692844
+    }
+  ],
+  "variability": {
+    "runs": [
+      {
+        "graph": "rmat:18:16",
+        "run": "Main primary (`final_main_bfs_v5.csv`)",
+        "build": "Current",
+        "trials": "3",
+        "bestMs": 1.32001,
+        "speedup": 8.67798
+      },
+      {
+        "graph": "rmat:18:16",
+        "run": "Main repeat (`final_main_bfs_v5b.csv`)",
+        "build": "Current",
+        "trials": "3",
+        "bestMs": 1.43525,
+        "speedup": 7.19554
+      },
+      {
+        "graph": "grid:1000:1000",
+        "run": "Main primary (`final_main_bfs_v5.csv`)",
+        "build": "Current",
+        "trials": "3",
+        "bestMs": 14.5556,
+        "speedup": 1.04632
+      },
+      {
+        "graph": "grid:1000:1000",
+        "run": "Main repeat (`final_main_bfs_v5b.csv`)",
+        "build": "Current",
+        "trials": "3",
+        "bestMs": 11.3986,
+        "speedup": 1.42791
+      },
+      {
+        "graph": "LiveJournal",
+        "run": "Original v3 (`final_lj_v3.csv`)",
+        "build": "v3",
+        "trials": "1 run",
+        "bestMs": 131.649,
+        "speedup": 5.36663
+      },
+      {
+        "graph": "LiveJournal",
+        "run": "Old run 1 (`lj_old_1.csv`)",
+        "build": "Old",
+        "trials": "Not recorded",
+        "bestMs": 150.545,
+        "speedup": 5.50619
+      },
+      {
+        "graph": "LiveJournal",
+        "run": "Old run 2 (`lj_old_2.csv`)",
+        "build": "Old",
+        "trials": "Not recorded",
+        "bestMs": 153.894,
+        "speedup": 5.71654
+      },
+      {
+        "graph": "LiveJournal",
+        "run": "New run 1 (`lj_new_1.csv`)",
+        "build": "New/current",
+        "trials": "7",
+        "bestMs": 174.557,
+        "speedup": 4.8555
+      },
+      {
+        "graph": "LiveJournal",
+        "run": "New run 2 (`lj_new_2.csv`)",
+        "build": "New/current",
+        "trials": "7",
+        "bestMs": 153.905,
+        "speedup": 5.6187
+      },
+      {
+        "graph": "LiveJournal",
+        "run": "v5 primary (`final_lj_bfs_v5.csv`)",
+        "build": "Current",
+        "trials": "7",
+        "bestMs": 182.892,
+        "speedup": 3.88322
+      }
+    ],
+    "threads": 8,
+    "ranges": [
+      {
+        "graph": "rmat:18:16",
+        "minimumMs": 1.32001,
+        "maximumMs": 1.43525
+      },
+      {
+        "graph": "grid:1000:1000",
+        "minimumMs": 11.3986,
+        "maximumMs": 14.5556
+      },
+      {
+        "graph": "LiveJournal",
+        "minimumMs": 131.649,
+        "maximumMs": 182.892
+      }
+    ],
+    "noisePercent": {
+      "minimum": 15,
+      "maximum": 35
+    }
+  },
+  "caveats": [
+    "The LiveJournal PageRankDelta p=1,2,4,8 results are a separate three-trial benchmark run; other PageRankDelta results in v5 are carried from v3.",
+    "Router v3 thresholds were tuned on the Grid and USAroad; in-sample regret is descriptive.",
+    "Held-out roadNet-CA is from the same road-graph family as USAroad.",
+    "Twitter was not run because it does not fit in the available memory."
+  ]
+}

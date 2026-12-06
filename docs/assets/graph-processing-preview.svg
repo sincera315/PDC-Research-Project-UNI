@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">When Graphs Go Wide</title>
+  <desc id="description">An illustrated graph frontier with labels for CSR, OpenMP, SIMD, and adaptive routing.</desc>
+  <rect width="1200" height="630" fill="#FFF9D2"/>
+  <rect x="34" y="34" width="1132" height="562" rx="30" fill="#FFEBCC" stroke="#C9B99A" stroke-width="2"/>
+  <text x="84" y="108" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="3">PARALLEL GRAPH PROCESSING</text>
+  <text x="84" y="190" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="62" font-weight="800">When graphs go wide</text>
+  <text x="86" y="238" fill="#4A5A70" font-family="system-ui, sans-serif" font-size="26">A visual essay on BFS, PageRankDelta, and architecture-aware kernels</text>
+  <path d="M170 390 362 328 560 422 758 326 992 396" fill="none" stroke="#4A5A70" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 390 362 328 560 422" fill="none" stroke="#0072B2" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="170" cy="390" r="26" fill="#0072B2"/>
+  <rect x="338" y="304" width="48" height="48" rx="11" fill="#C24F00"/>
+  <circle cx="560" cy="422" r="28" fill="#00805E"/>
+  <path d="M758 296 788 326 758 356 728 326z" fill="#9A3F7E"/>
+  <circle cx="992" cy="396" r="25" fill="#5E5E5E"/>
+  <text x="131" y="454" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="19" font-weight="700">CSR</text>
+  <text x="324" y="385" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="19" font-weight="700">OpenMP</text>
+  <text x="533" y="480" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="19" font-weight="700">SIMD</text>
+  <text x="710" y="385" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Router</text>
+  <text x="944" y="454" fill="#1B2A41" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Results</text>
+  <text x="84" y="550" fill="#1F5F99" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="2">CORRECTNESS FIRST · PERFORMANCE WITH CONTEXT</text>
+</svg>

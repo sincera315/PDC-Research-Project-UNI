@@ -1,0 +1,151 @@
+{
+  "source": [
+    "results/final_weak.csv"
+  ],
+  "series": [
+    {
+      "algorithm": "bfs",
+      "layer": "L1",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "min_ms": 0.845072,
+      "relative_time": 1.0
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L1",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+      "min_ms": 1.14259,
+      "relative_time": 0.7396108840441453
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L1",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "min_ms": 1.75607,
+      "relative_time": 0.48122910817905895
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L1",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "min_ms": 2.71051,
+      "relative_time": 0.31177601263230903
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L2",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+      "min_ms": 0.673829,
+      "relative_time": 1.0
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L2",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+      "min_ms": 1.12658,
+      "relative_time": 0.5981190860835449
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L2",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "min_ms": 2.20472,
+      "relative_time": 0.30563019340324393
+    },
+    {
+      "algorithm": "bfs",
+      "layer": "L2",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "config": "L2/DensePull-SparsePush/static-vertex-parallel/ompsimd",
+      "min_ms": 4.36809,
+      "relative_time": 0.1542617024832364
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L1",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "config": "L1/DensePull/dynamic-vertex-parallel",
+      "min_ms": 127.388,
+      "relative_time": 1.0
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L1",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+      "min_ms": 237.824,
+      "relative_time": 0.535639800861141
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L1",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+      "min_ms": 438.448,
+      "relative_time": 0.2905430062401927
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L1",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "config": "L1/DensePull/dynamic-vertex-parallel",
+      "min_ms": 981.373,
+      "relative_time": 0.12980589439489368
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L2",
+      "graph": "rmat:16:16",
+      "threads": 1,
+      "config": "L2/DensePull/static-vertex-parallel/avx2",
+      "min_ms": 92.7069,
+      "relative_time": 1.0
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L2",
+      "graph": "rmat:17:16",
+      "threads": 2,
+      "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "min_ms": 132.439,
+      "relative_time": 0.699996979741617
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L2",
+      "graph": "rmat:18:16",
+      "threads": 4,
+      "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+      "min_ms": 251.835,
+      "relative_time": 0.3681255584013342
+    },
+    {
+      "algorithm": "prdelta",
+      "layer": "L2",
+      "graph": "rmat:19:16",
+      "threads": 8,
+      "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+      "min_ms": 527.728,
+      "relative_time": 0.17567174756692844
+    }
+  ]
+}

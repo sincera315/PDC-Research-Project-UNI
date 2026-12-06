@@ -1,0 +1,27 @@
+{
+  "source": [
+    "results/hw_report.md"
+  ],
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "hardware_threads": 12,
+  "memory": "15Gi",
+  "numa_nodes": 1,
+  "simd": {
+    "avx2": true,
+    "avx512f": false
+  },
+  "bandwidth_gbps": [
+    {
+      "threads": 1,
+      "gbps": 22.2
+    },
+    {
+      "threads": 2,
+      "gbps": 25.8
+    },
+    {
+      "threads": 4,
+      "gbps": 28.0
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "source": [
+    "results/variability/summary.md"
+  ],
+  "threads": 8,
+  "runs": [
+    {
+      "graph": "rmat:18:16",
+      "run": "Main primary (`final_main_bfs_v5.csv`)",
+      "build": "Current",
+      "trials": "3",
+      "best_ms": 1.32001,
+      "speedup": 8.67798
+    },
+    {
+      "graph": "rmat:18:16",
+      "run": "Main repeat (`final_main_bfs_v5b.csv`)",
+      "build": "Current",
+      "trials": "3",
+      "best_ms": 1.43525,
+      "speedup": 7.19554
+    },
+    {
+      "graph": "grid:1000:1000",
+      "run": "Main primary (`final_main_bfs_v5.csv`)",
+      "build": "Current",
+      "trials": "3",
+      "best_ms": 14.5556,
+      "speedup": 1.04632
+    },
+    {
+      "graph": "grid:1000:1000",
+      "run": "Main repeat (`final_main_bfs_v5b.csv`)",
+      "build": "Current",
+      "trials": "3",
+      "best_ms": 11.3986,
+      "speedup": 1.42791
+    },
+    {
+      "graph": "LiveJournal",
+      "run": "Original v3 (`final_lj_v3.csv`)",
+      "build": "v3",
+      "trials": "1 run",
+      "best_ms": 131.649,
+      "speedup": 5.36663
+    },
+    {
+      "graph": "LiveJournal",
+      "run": "Old run 1 (`lj_old_1.csv`)",
+      "build": "Old",
+      "trials": "Not recorded",
+      "best_ms": 150.545,
+      "speedup": 5.50619
+    },
+    {
+      "graph": "LiveJournal",
+      "run": "Old run 2 (`lj_old_2.csv`)",
+      "build": "Old",
+      "trials": "Not recorded",
+      "best_ms": 153.894,
+      "speedup": 5.71654
+    },
+    {
+      "graph": "LiveJournal",
+      "run": "New run 1 (`lj_new_1.csv`)",
+      "build": "New/current",
+      "trials": "7",
+      "best_ms": 174.557,
+      "speedup": 4.8555
+    },
+    {
+      "graph": "LiveJournal",
+      "run": "New run 2 (`lj_new_2.csv`)",
+      "build": "New/current",
+      "trials": "7",
+      "best_ms": 153.905,
+      "speedup": 5.6187
+    },
+    {
+      "graph": "LiveJournal",
+      "run": "v5 primary (`final_lj_bfs_v5.csv`)",
+      "build": "Current",
+      "trials": "7",
+      "best_ms": 182.892,
+      "speedup": 3.88322
+    }
+  ],
+  "ranges": [
+    {
+      "graph": "LiveJournal",
+      "min_ms": 131.649,
+      "max_ms": 182.892
+    },
+    {
+      "graph": "grid:1000:1000",
+      "min_ms": 11.3986,
+      "max_ms": 14.5556
+    },
+    {
+      "graph": "rmat:18:16",
+      "min_ms": 1.32001,
+      "max_ms": 1.43525
+    }
+  ],
+  "noise_percent": {
+    "min": 15,
+    "max": 35
+  }
+}

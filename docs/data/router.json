@@ -1,0 +1,1488 @@
+{
+  "source": [
+    "results/final_main_v5.csv",
+    "results/final_usa_v5.csv",
+    "results/final_lj_v5.csv",
+    "results/all_v5.csv",
+    "results/livejournal_prdelta_scaling.csv",
+    "results/heldout.csv"
+  ],
+  "records": [
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1528.41,
+          "regret": 1.04242
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1626.27,
+          "regret": 1.10916
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1528.41,
+          "regret": 1.0424223
+        }
+      ],
+      "oracle": {
+        "config": "L2/SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 1466.21
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1548.12,
+          "regret": 1.33796
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1207.01,
+          "regret": 1.04316
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1207.01,
+          "regret": 1.0431607
+        }
+      ],
+      "oracle": {
+        "config": "L2/SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 1157.07
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1956.62,
+          "regret": 2.00699
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 974.901,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 974.901,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 974.901
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 2092.34,
+          "regret": 2.43827
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 858.125,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 858.125,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 858.125
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 42256.4,
+          "regret": 1.52255
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 27753.7,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 27753.7,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 27753.7
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 27208.4,
+          "regret": 1.64368
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 16553.3,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 16553.3,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 16553.3
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 18466.2,
+          "regret": 1.22341
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 15094.1,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 15094.1,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 15094.1
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 15443.5,
+          "regret": 1.15906
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 13324.2,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 13324.2,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 13324.2
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 84.8165,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 99.0723,
+          "regret": 1.16808
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 84.8165,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+        "min_ms": 84.8165
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 85.1314,
+          "regret": 1.43709
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 59.2388,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 59.2388,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 59.2388
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 104.967,
+          "regret": 2.09883
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 50.0123,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 50.0123,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 50.0123
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 133.814,
+          "regret": 2.87155
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 46.5999,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 46.5999,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 46.5999
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 2608.53,
+          "regret": 1.29744
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 2010.51,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 2010.51,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 2010.51
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1847.19,
+          "regret": 1.11096
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1662.7,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1662.7,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 1662.7
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1377.49,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1392.24,
+          "regret": 1.01071
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1392.24,
+          "regret": 1.01071
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+        "min_ms": 1377.49
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 1151.69,
+          "regret": 1.02431
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1124.35,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 1124.35,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 1124.35
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 374.346,
+          "regret": 1.0558
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 469.794,
+          "regret": 1.325
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 374.346,
+          "regret": 1.0557984
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+        "min_ms": 354.562
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 271.268,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 279.656,
+          "regret": 1.03092
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 271.268,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 271.268
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 214.149,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 272.949,
+          "regret": 1.27457
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 214.149,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+        "min_ms": 214.149
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 189.758,
+          "regret": 1.03754
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 182.892,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 189.758,
+          "regret": 1.0375413
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+        "min_ms": 182.892
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 27494.3,
+          "regret": 1.03965
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 70252.3,
+          "regret": 2.65646
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 27494.3,
+          "regret": 1.03965
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+        "min_ms": 26445.9
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 18421.7,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 56201.8,
+          "regret": 3.05085
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 18421.7,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 18421.7
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 13109.3,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 39181.8,
+          "regret": 2.98885
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 13109.3,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 13109.3
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 12467.7,
+          "regret": 1.03315
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 29299.8,
+          "regret": 2.42795
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 12467.7,
+          "regret": 1.03315
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+        "min_ms": 12067.7
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 82.4649,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 113.105,
+          "regret": 1.37156
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 82.4649,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 82.4649
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 71.3412,
+          "regret": 1.22743
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 60.2895,
+          "regret": 1.03728
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 71.3412,
+          "regret": 1.22743
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+        "min_ms": 58.1226
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 39.242,
+          "regret": 1.01142
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 45.2348,
+          "regret": 1.16588
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 39.242,
+          "regret": 1.01142
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 38.7988
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 42.6081,
+          "regret": 1.1355
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 40.8971,
+          "regret": 1.0899
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 42.6081,
+          "regret": 1.1355
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 37.5236
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 7602.31,
+          "regret": 1.01606
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 28336.8,
+          "regret": 3.78725
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 7602.31,
+          "regret": 1.01606
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+        "min_ms": 7482.15
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 5215.39,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 18248.8,
+          "regret": 3.49904
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 5215.39,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 5215.39
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 5457.73,
+          "regret": 1.02927
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 13839.1,
+          "regret": 2.6099
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 5457.73,
+          "regret": 1.02927
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+        "min_ms": 5302.55
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "in_sample": false,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 4106.29,
+          "regret": 1.03189
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 10670.7,
+          "regret": 2.6815
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 4106.29,
+          "regret": 1.03189
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+        "min_ms": 3979.38
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 26.2295,
+          "regret": 1.33245
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 38.3502,
+          "regret": 1.94817
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 26.2295,
+          "regret": 1.3324477
+        }
+      ],
+      "oracle": {
+        "config": "L1/SparsePush/static-vertex-parallel",
+        "min_ms": 19.6852
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 19.0226,
+          "regret": 1.42132
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 44.4042,
+          "regret": 3.31777
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 19.0226,
+          "regret": 1.4213259
+        }
+      ],
+      "oracle": {
+        "config": "L1/SparsePush/static-vertex-parallel",
+        "min_ms": 13.3837
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 13.3424,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 36.8336,
+          "regret": 2.76064
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 13.3424,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+        "min_ms": 13.3424
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 15.8996,
+          "regret": 1.09233
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 36.5259,
+          "regret": 2.50941
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 15.8996,
+          "regret": 1.0923356
+        }
+      ],
+      "oracle": {
+        "config": "L1/SparsePush/static-vertex-parallel",
+        "min_ms": 14.5556
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 261.542,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 326.259,
+          "regret": 1.24744
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 261.542,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+        "min_ms": 261.542
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 183.142,
+          "regret": 1.0039
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 259.006,
+          "regret": 1.41976
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 183.142,
+          "regret": 1.0039029
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+        "min_ms": 182.43
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 180.277,
+          "regret": 1.08969
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 238.546,
+          "regret": 1.44189
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 180.277,
+          "regret": 1.0896886
+        }
+      ],
+      "oracle": {
+        "config": "L1/SparsePush/static-vertex-parallel",
+        "min_ms": 165.439
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 149.594,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 215.842,
+          "regret": 1.44285
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "min_ms": 149.594,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+        "min_ms": 149.594
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 3.48875,
+          "regret": 1.03985
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 6.56075,
+          "regret": 1.95549
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 3.48875,
+          "regret": 1.0398535
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+        "min_ms": 3.35504
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 2.18447,
+          "regret": 1.00316
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 4.14935,
+          "regret": 1.90548
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 2.18447,
+          "regret": 1.0031641
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+        "min_ms": 2.17758
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 1.91575,
+          "regret": 1.01564
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 2.5765,
+          "regret": 1.36594
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 1.91575,
+          "regret": 1.0156449
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 1.88624
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 1.32001,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 2.1979,
+          "regret": 1.66507
+        },
+        {
+          "router": "L3-v3",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "min_ms": 1.32001,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+        "min_ms": 1.32001
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 416.882,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 826.494,
+          "regret": 1.98256
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 416.882,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 416.882
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 325.29,
+          "regret": 1.09899
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 564.78,
+          "regret": 1.9081
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 325.29,
+          "regret": 1.0989861
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 295.991
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 268.887,
+          "regret": 1.0
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 483.74,
+          "regret": 1.79905
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 268.887,
+          "regret": 1.0
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+        "min_ms": 268.887
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "in_sample": true,
+      "picks": [
+        {
+          "router": "L3-measured",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 280.329,
+          "regret": 1.08473
+        },
+        {
+          "router": "L3-spec",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "min_ms": 445.309,
+          "regret": 1.72311
+        },
+        {
+          "router": "L3-v3",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "min_ms": 280.329,
+          "regret": 1.084726
+        }
+      ],
+      "oracle": {
+        "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+        "min_ms": 258.433
+      }
+    }
+  ],
+  "aggregates": {
+    "in-sample": {
+      "L3-measured": {
+        "cases": 32,
+        "geomean_regret": 1.1474022948908786,
+        "worst_regret": 2.43827
+      },
+      "L3-spec": {
+        "cases": 32,
+        "geomean_regret": 1.5722134146188471,
+        "worst_regret": 3.31777
+      },
+      "L3-v3": {
+        "cases": 32,
+        "geomean_regret": 1.0413521793176956,
+        "worst_regret": 1.4213259
+      }
+    },
+    "held-out": {
+      "L3-measured": {
+        "cases": 16,
+        "geomean_regret": 1.2038212724359192,
+        "worst_regret": 2.87155
+      },
+      "L3-spec": {
+        "cases": 16,
+        "geomean_regret": 1.3916589398516952,
+        "worst_regret": 3.78725
+      },
+      "L3-v3": {
+        "cases": 16,
+        "geomean_regret": 1.0272508346879303,
+        "worst_regret": 1.22743
+      }
+    }
+  }
+}

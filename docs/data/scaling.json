@@ -1,0 +1,1788 @@
+{
+  "source": [
+    "results/final_main_v5.csv",
+    "results/final_usa_v5.csv",
+    "results/final_lj_v5.csv",
+    "results/all_v5.csv",
+    "results/livejournal_prdelta_scaling.csv",
+    "results/heldout.csv"
+  ],
+  "records": [
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 1,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1103.33,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1528.41,
+          "median_ms": 1585.89,
+          "speedup": 0.7218809089184184,
+          "efficiency": 0.7218809089184184
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 1466.21,
+          "median_ms": 1539.0,
+          "speedup": 0.7525047571630257,
+          "efficiency": 0.7525047571630257
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 2,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1103.33,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1548.12,
+          "median_ms": 1555.13,
+          "speedup": 0.7126902307314679,
+          "efficiency": 0.35634511536573393
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 1157.07,
+          "median_ms": 1224.48,
+          "speedup": 0.9535551003828636,
+          "efficiency": 0.4767775501914318
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 4,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1103.33,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1772.0,
+          "median_ms": 2287.81,
+          "speedup": 0.6226467268623025,
+          "efficiency": 0.15566168171557562
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 974.901,
+          "median_ms": 1038.15,
+          "speedup": 1.1317354274946891,
+          "efficiency": 0.2829338568736723
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "bfs",
+      "threads": 8,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1103.33,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 2009.76,
+          "median_ms": 2077.6,
+          "speedup": 0.5489859485709736,
+          "efficiency": 0.0686232435713717
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 858.125,
+          "median_ms": 871.643,
+          "speedup": 1.2857450837581936,
+          "efficiency": 0.1607181354697742
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 27896.5,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 42256.4,
+          "median_ms": 42638.3,
+          "speedup": 0.6601721869349968,
+          "efficiency": 0.6601721869349968
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 27753.7,
+          "median_ms": 30042.1,
+          "speedup": 1.0051452599112911,
+          "efficiency": 1.0051452599112911
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 27896.5,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 27208.4,
+          "median_ms": 27540.2,
+          "speedup": 1.025289983975537,
+          "efficiency": 0.5126449919877685
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 16553.3,
+          "median_ms": 20130.0,
+          "speedup": 1.6852530915285775,
+          "efficiency": 0.8426265457642887
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 27896.5,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 18466.2,
+          "median_ms": 20183.9,
+          "speedup": 1.5106789702266843,
+          "efficiency": 0.3776697425566711
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 15094.1,
+          "median_ms": 15172.6,
+          "speedup": 1.8481724647378777,
+          "efficiency": 0.4620431161844694
+        }
+      }
+    },
+    {
+      "graph": "data/road-road-usa.mtx",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "graph_facts": {
+        "n": 23947347,
+        "m": 57708624,
+        "avg_deg": 2.4098,
+        "skew": 3.735,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 27896.5,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 15443.5,
+          "median_ms": 16620.0,
+          "speedup": 1.8063586622203516,
+          "efficiency": 0.22579483277754395
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 13324.2,
+          "median_ms": 14398.5,
+          "speedup": 2.093671665090587,
+          "efficiency": 0.2617089581363234
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 58.4363,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 84.8165,
+          "median_ms": 85.8182,
+          "speedup": 0.6889732540248654,
+          "efficiency": 0.6889732540248654
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 96.7342,
+          "median_ms": 102.521,
+          "speedup": 0.6040914175131443,
+          "efficiency": 0.6040914175131443
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 58.4363,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 85.1314,
+          "median_ms": 97.5959,
+          "speedup": 0.6864247504446068,
+          "efficiency": 0.3432123752223034
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 59.2388,
+          "median_ms": 60.3374,
+          "speedup": 0.9864531354450125,
+          "efficiency": 0.4932265677225062
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 58.4363,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 102.733,
+          "median_ms": 104.468,
+          "speedup": 0.5688172252343453,
+          "efficiency": 0.14220430630858633
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 50.0123,
+          "median_ms": 50.7407,
+          "speedup": 1.1684385641132282,
+          "efficiency": 0.29210964102830705
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 58.4363,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 129.587,
+          "median_ms": 132.584,
+          "speedup": 0.45094260998402624,
+          "efficiency": 0.05636782624800328
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 46.5999,
+          "median_ms": 47.2256,
+          "speedup": 1.2540005450655474,
+          "efficiency": 0.15675006813319342
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1763.52,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 2608.53,
+          "median_ms": 2792.27,
+          "speedup": 0.6760589297420385,
+          "efficiency": 0.6760589297420385
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 2010.51,
+          "median_ms": 2043.34,
+          "speedup": 0.8771505737350225,
+          "efficiency": 0.8771505737350225
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1763.52,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1847.19,
+          "median_ms": 1848.37,
+          "speedup": 0.954704172283306,
+          "efficiency": 0.477352086141653
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 1662.7,
+          "median_ms": 1666.49,
+          "speedup": 1.0606363144283395,
+          "efficiency": 0.5303181572141697
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1763.52,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1377.49,
+          "median_ms": 1395.22,
+          "speedup": 1.2802415988500824,
+          "efficiency": 0.3200603997125206
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 1392.24,
+          "median_ms": 1454.36,
+          "speedup": 1.2666781589381142,
+          "efficiency": 0.31666953973452855
+        }
+      }
+    },
+    {
+      "graph": "data/roadNet-CA.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "graph_facts": {
+        "n": 1971281,
+        "m": 5533214,
+        "avg_deg": 2.8069,
+        "skew": 4.275,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 1763.52,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1151.69,
+          "median_ms": 1171.86,
+          "speedup": 1.531245387213573,
+          "efficiency": 0.19140567340169662
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 1124.35,
+          "median_ms": 1134.94,
+          "speedup": 1.5684795659714503,
+          "efficiency": 0.1960599457464313
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 710.21,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 421.446,
+          "median_ms": 462.189,
+          "speedup": 1.685174375839372,
+          "efficiency": 1.685174375839372
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 354.562,
+          "median_ms": 367.789,
+          "speedup": 2.0030629339861576,
+          "efficiency": 2.0030629339861576
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 710.21,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 279.656,
+          "median_ms": 309.716,
+          "speedup": 2.5395843464828216,
+          "efficiency": 1.2697921732414108
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 271.268,
+          "median_ms": 280.134,
+          "speedup": 2.6181119778226702,
+          "efficiency": 1.3090559889113351
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 710.21,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 214.149,
+          "median_ms": 275.36,
+          "speedup": 3.316429215172614,
+          "efficiency": 0.8291073037931534
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 249.27,
+          "median_ms": 281.178,
+          "speedup": 2.849159545873952,
+          "efficiency": 0.712289886468488
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 710.21,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 182.892,
+          "median_ms": 199.488,
+          "speedup": 3.8832206985543385,
+          "efficiency": 0.4854025873192923
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 230.321,
+          "median_ms": 243.61,
+          "speedup": 3.0835659796544825,
+          "efficiency": 0.3854457474568103
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 21973.0,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 56007.2,
+          "median_ms": 57452.1,
+          "speedup": 0.3923245582710794,
+          "efficiency": 0.3923245582710794
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 26445.9,
+          "median_ms": 28191.9,
+          "speedup": 0.8308660321637759,
+          "efficiency": 0.8308660321637759
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 21973.0,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 39711.7,
+          "median_ms": 43187.3,
+          "speedup": 0.5533130034725283,
+          "efficiency": 0.27665650173626416
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 18421.7,
+          "median_ms": 20382.1,
+          "speedup": 1.192778082370248,
+          "efficiency": 0.596389041185124
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 21973.0,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 24111.2,
+          "median_ms": 24768.2,
+          "speedup": 0.9113192209429642,
+          "efficiency": 0.22782980523574106
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 13109.3,
+          "median_ms": 15818.6,
+          "speedup": 1.6761383140213437,
+          "efficiency": 0.41903457850533593
+        }
+      }
+    },
+    {
+      "graph": "data/soc-LiveJournal1.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "graph_facts": {
+        "n": 4847571,
+        "m": 68475391,
+        "avg_deg": 14.1257,
+        "skew": 1436.529,
+        "topology": "skewed"
+      },
+      "sequential_ms": 21973.0,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 23887.3,
+          "median_ms": 24332.4,
+          "speedup": 0.9198611814646277,
+          "efficiency": 0.11498264768307846
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 12067.7,
+          "median_ms": 12682.1,
+          "speedup": 1.8208109250312818,
+          "efficiency": 0.22760136562891023
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 1,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 346.441,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 98.7615,
+          "median_ms": 100.458,
+          "speedup": 3.507854781468487,
+          "efficiency": 3.507854781468487
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 82.4649,
+          "median_ms": 91.1531,
+          "speedup": 4.201072213753973,
+          "efficiency": 4.201072213753973
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 2,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 346.441,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 58.1226,
+          "median_ms": 58.9026,
+          "speedup": 5.96052138066776,
+          "efficiency": 2.98026069033388
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 61.9319,
+          "median_ms": 65.0042,
+          "speedup": 5.593902334661135,
+          "efficiency": 2.7969511673305676
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 4,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 346.441,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 39.242,
+          "median_ms": 40.7814,
+          "speedup": 8.828321696141888,
+          "efficiency": 2.207080424035472
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 38.7988,
+          "median_ms": 40.1344,
+          "speedup": 8.929167912409662,
+          "efficiency": 2.2322919781024155
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "bfs",
+      "threads": 8,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 346.441,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 40.8971,
+          "median_ms": 41.3688,
+          "speedup": 8.471040733939569,
+          "efficiency": 1.0588800917424461
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 37.5236,
+          "median_ms": 56.6456,
+          "speedup": 9.232616273491882,
+          "efficiency": 1.1540770341864852
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 7115.92,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/static-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 19380.9,
+          "median_ms": 20210.6,
+          "speedup": 0.3671614837288258,
+          "efficiency": 0.3671614837288258
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 7482.15,
+          "median_ms": 9694.32,
+          "speedup": 0.9510528390903684,
+          "efficiency": 0.9510528390903684
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 7115.92,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 13661.4,
+          "median_ms": 14745.5,
+          "speedup": 0.5208778016894315,
+          "efficiency": 0.26043890084471577
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 5215.39,
+          "median_ms": 5588.88,
+          "speedup": 1.3644080308471658,
+          "efficiency": 0.6822040154235829
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 7115.92,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 10747.0,
+          "median_ms": 11628.8,
+          "speedup": 0.6621308272075929,
+          "efficiency": 0.16553270680189822
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 5302.55,
+          "median_ms": 5420.7,
+          "speedup": 1.3419807451132002,
+          "efficiency": 0.33549518627830005
+        }
+      }
+    },
+    {
+      "graph": "data/soc-pokec-relationships.txt",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "graph_facts": {
+        "n": 1632804,
+        "m": 30622564,
+        "avg_deg": 18.7546,
+        "skew": 467.246,
+        "topology": "skewed"
+      },
+      "sequential_ms": 7115.92,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/dynamic-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 8182.25,
+          "median_ms": 8970.4,
+          "speedup": 0.8696776559014942,
+          "efficiency": 0.10870970698768677
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 3979.38,
+          "median_ms": 4442.49,
+          "speedup": 1.7881981615226492,
+          "efficiency": 0.22352477019033115
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 1,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 15.2298,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/static-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 19.6852,
+          "median_ms": 24.7813,
+          "speedup": 0.7736675268729808,
+          "efficiency": 0.7736675268729808
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 28.3879,
+          "median_ms": 32.4627,
+          "speedup": 0.5364891379778004,
+          "efficiency": 0.5364891379778004
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 2,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 15.2298,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/static-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 13.3837,
+          "median_ms": 14.3649,
+          "speedup": 1.137936445078715,
+          "efficiency": 0.5689682225393575
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/static-vertex-parallel/avx2",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 21.0512,
+          "median_ms": 22.3953,
+          "speedup": 0.7234646955993007,
+          "efficiency": 0.36173234779965036
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 4,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 15.2298,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 13.3424,
+          "median_ms": 16.4488,
+          "speedup": 1.1414588080105528,
+          "efficiency": 0.2853647020026382
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 16.3703,
+          "median_ms": 16.4144,
+          "speedup": 0.9303311484823125,
+          "efficiency": 0.23258278712057812
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "bfs",
+      "threads": 8,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 15.2298,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/static-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 14.5556,
+          "median_ms": 14.8951,
+          "speedup": 1.04631894253758,
+          "efficiency": 0.1307898678171975
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 19.0778,
+          "median_ms": 20.7584,
+          "speedup": 0.7982995942928429,
+          "efficiency": 0.09978744928660536
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 189.225,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 261.542,
+          "median_ms": 288.632,
+          "speedup": 0.7234975644447164,
+          "efficiency": 0.7234975644447164
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/static-vertex-parallel/ompsimd",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 325.187,
+          "median_ms": 344.426,
+          "speedup": 0.5818959552503636,
+          "efficiency": 0.5818959552503636
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 189.225,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 182.43,
+          "median_ms": 186.431,
+          "speedup": 1.0372471632955105,
+          "efficiency": 0.5186235816477552
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 236.393,
+          "median_ms": 239.227,
+          "speedup": 0.8004678649536999,
+          "efficiency": 0.40023393247684996
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 189.225,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/SparsePush/static-vertex-parallel",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 165.439,
+          "median_ms": 168.829,
+          "speedup": 1.1437750469961738,
+          "efficiency": 0.28594376174904346
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/static-vertex-parallel/avx2",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 221.191,
+          "median_ms": 225.744,
+          "speedup": 0.8554823659190472,
+          "efficiency": 0.2138705914797618
+        }
+      }
+    },
+    {
+      "graph": "grid:1000:1000",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "graph_facts": {
+        "n": 1000000,
+        "m": 3996000,
+        "avg_deg": 3.996,
+        "skew": 1.001,
+        "topology": "uniform-low-degree"
+      },
+      "sequential_ms": 189.225,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 149.594,
+          "median_ms": 153.958,
+          "speedup": 1.264923726887442,
+          "efficiency": 0.15811546586093025
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/SparsePush/static-vertex-parallel/ompsimd",
+          "direction": "SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 202.044,
+          "median_ms": 205.867,
+          "speedup": 0.936553424006652,
+          "efficiency": 0.1170691780008315
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 1,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 11.455,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/static-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 4.56373,
+          "median_ms": 6.47179,
+          "speedup": 2.510008260786681,
+          "efficiency": 2.510008260786681
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 3.35504,
+          "median_ms": 3.73084,
+          "speedup": 3.414266297868282,
+          "efficiency": 3.414266297868282
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 2,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 11.455,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 3.41013,
+          "median_ms": 4.28193,
+          "speedup": 3.3591094767648153,
+          "efficiency": 1.6795547383824077
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 2.17758,
+          "median_ms": 2.24378,
+          "speedup": 5.2604267122218245,
+          "efficiency": 2.6302133561109122
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 4,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 11.455,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1.91575,
+          "median_ms": 1.97458,
+          "speedup": 5.979381443298969,
+          "efficiency": 1.4948453608247423
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 1.88624,
+          "median_ms": 1.94976,
+          "speedup": 6.072928153363305,
+          "efficiency": 1.5182320383408263
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "bfs",
+      "threads": 8,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 11.455,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1.32001,
+          "median_ms": 1.60585,
+          "speedup": 8.677964560874539,
+          "efficiency": 1.0847455701093174
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/static-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "static-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 1.81142,
+          "median_ms": 1.94096,
+          "speedup": 6.323768093539875,
+          "efficiency": 0.7904710116924843
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 1,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 431.636,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 811.988,
+          "median_ms": 829.472,
+          "speedup": 0.5315792844229225,
+          "efficiency": 0.5315792844229225
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 416.882,
+          "median_ms": 439.632,
+          "speedup": 1.0353913097711103,
+          "efficiency": 1.0353913097711103
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 2,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 431.636,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull/edge-aware-dynamic-vertex-parallel",
+          "direction": "DensePull",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 524.692,
+          "median_ms": 564.241,
+          "speedup": 0.8226464287620167,
+          "efficiency": 0.41132321438100833
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 295.991,
+          "median_ms": 300.835,
+          "speedup": 1.4582740691439944,
+          "efficiency": 0.7291370345719972
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 4,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 431.636,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 444.14,
+          "median_ms": 475.199,
+          "speedup": 0.9718467149997749,
+          "efficiency": 0.24296167874994373
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/avx2",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "avx2",
+          "min_ms": 268.887,
+          "median_ms": 277.842,
+          "speedup": 1.605269127923626,
+          "efficiency": 0.4013172819809065
+        }
+      }
+    },
+    {
+      "graph": "rmat:18:16",
+      "algorithm": "prdelta",
+      "threads": 8,
+      "graph_facts": {
+        "n": 262144,
+        "m": 3939201,
+        "avg_deg": 15.0269,
+        "skew": 1052.582,
+        "topology": "skewed"
+      },
+      "sequential_ms": 431.636,
+      "candidates": {
+        "L1": {
+          "layer": "L1",
+          "config": "L1/DensePull-SparsePush/dynamic-vertex-parallel",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 390.536,
+          "median_ms": 440.284,
+          "speedup": 1.1052399778765594,
+          "efficiency": 0.13815499723456992
+        },
+        "L2": {
+          "layer": "L2",
+          "config": "L2/DensePull-SparsePush/edge-aware-dynamic-vertex-parallel/ompsimd",
+          "direction": "DensePull-SparsePush",
+          "parallelization": "edge-aware-dynamic-vertex-parallel",
+          "simd": "ompsimd",
+          "min_ms": 258.433,
+          "median_ms": 285.082,
+          "speedup": 1.670204656526063,
+          "efficiency": 0.2087755820657579
+        }
+      }
+    }
+  ]
+}
